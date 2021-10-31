@@ -220,10 +220,10 @@ private:
             if ( object["__type__"].toString() == "Trim" )
             {
                 // values were swapped
-                if ( object["mutiple"].toString() == "Individually" )
-                    object["mutiple"] = "Simultaneously";
+                if ( object["multiple"].toString() == "Individually" )
+                    object["multiple"] = "Simultaneously";
                 else
-                    object["mutiple"] = "Individually";
+                    object["multiple"] = "Individually";
             }
         }
     }
@@ -516,7 +516,7 @@ private:
             return obj;
         }
 
-        error(GlaxnimateFormat::tr("Unknow object of type '%1'").arg(type));
+        error(GlaxnimateFormat::tr("Unknown object of type '%1'").arg(type));
         temporaries.emplace_back(new model::Object(document));
         return temporaries.back().get();
     }
