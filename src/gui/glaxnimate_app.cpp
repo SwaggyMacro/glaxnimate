@@ -256,6 +256,10 @@ const QMimeData *GlaxnimateApp::get_clipboard_data()
     return QGuiApplication::clipboard()->mimeData();
 }
 
+void glaxnimate::gui::GlaxnimateApp::on_initialize_translations()
+{
+    app::TranslationService::instance().initialize("en_US");
+}
 #endif
 
 
@@ -275,9 +279,4 @@ QString GlaxnimateApp::temp_path()
 QString GlaxnimateApp::backup_path(const QString& file) const
 {
     return writable_data_path("backup/"+file);
-}
-
-void glaxnimate::gui::GlaxnimateApp::on_initialize_translations()
-{
-    app::TranslationService::instance().initialize("en_US");
 }

@@ -460,7 +460,7 @@ public:
         ));
 
         layout_actions->addWidget(action_button(
-            document_action_public(QIcon::fromTheme("edit-delete"), tr("Delete Selected"), &MainWindow::delete_shapes)
+            document_action_public(QIcon::fromTheme("edit-delete"), tr("Delete Selected"), &MainWindow::delete_selected)
         ));
 
         toolbar_spacers.push_back(new QSpacerItem(0, 0, QSizePolicy::Expanding, QSizePolicy::Minimum));
@@ -623,7 +623,7 @@ public:
 
             gui::ImportExportDialog dialog(opts, parent);
 
-            if ( !dialog.export_dialog() )
+            if ( !dialog.export_dialog(current_document.get()) )
                 return false;
 
             opts = dialog.io_options();
@@ -1081,7 +1081,7 @@ public:
 
         QFileInfo finfo(filename);
         io::Options options;
-        options.format = io::IoRegistry::instance().from_extension(finfo.suffix());
+        options.format = io::IoRegistry::instance().from_extension(finfo.suffix(), io::ImportExport::Import);
         if ( !options.format )
             return;
 
