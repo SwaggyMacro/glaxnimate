@@ -1,6 +1,10 @@
 <?xml version="1.0"?>
-<manifest package="org.mattbas.glaxnimate" xmlns:android="http://schemas.android.com/apk/res/android" android:versionName="@PROJECT_VERSION@" android:versionCode="@VERSION_CODE@" android:installLocation="auto">
-    <uses-sdk android:minSdkVersion="16" android:targetSdkVersion="29"/>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+        package="${applicationId}"
+        android:versionName="${versionName}"
+        android:versionCode="${versionCode}"
+        android:installLocation="auto">
+
 
     <!-- The following comment will be replaced upon deployment with default permissions based on the dependencies of the application.
          Remove the comment if you do not require these default permissions. -->
@@ -12,15 +16,16 @@
 
     <supports-screens android:largeScreens="true" android:normalScreens="true" android:anyDensity="true" android:smallScreens="true"/>
 
-    <application android:hardwareAccelerated="true" android:name="org.qtproject.qt5.android.bindings.QtApplication" android:label="@PROJECT_NAME@" android:icon="@drawable/icon">
+    <application android:hardwareAccelerated="true" android:name="org.qtproject.qt5.android.bindings.QtApplication" android:label="glaxnimate" android:icon="@drawable/icon">
         <activity
             android:configChanges="orientation|uiMode|screenLayout|screenSize|smallestScreenSize|layoutDirection|locale|fontScale|keyboard|keyboardHidden|navigation|mcc|mnc|density"
             android:name="org.mattbas.glaxnimate.GlaxnimateActivity"
-            android:label="@PROJECT_NAME@"
+            android:label="glaxnimate"
             android:screenOrientation="unspecified"
             android:theme="@style/splashScreenTheme"
             android:launchMode="singleInstance"
             android:taskAffinity=""
+            android:exported="true"
         >
 
             <intent-filter>

@@ -177,6 +177,9 @@ add_custom_target(
 )
 
 # Misc files
+if (ANDROID)
+    configure_file(${CMAKE_CURRENT_SOURCE_DIR}/src/android/android/version.gradle.in ${CMAKE_BINARY_DIR}/version.gradle)
+endif()
 install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/deploy/org.mattbas.Glaxnimate.metainfo.xml DESTINATION share/metainfo)
 
 # Packaging
