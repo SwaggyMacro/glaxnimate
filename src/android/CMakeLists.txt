@@ -17,15 +17,20 @@ set(SOURCES
 )
 
 
-include_directories(${CMAKE_SOURCE_DIR}/external/QtAppSetup/src)
-include_directories(${CMAKE_SOURCE_DIR}/src/core)
-include_directories(${CMAKE_SOURCE_DIR}/src/gui)
-include_directories(${CMAKE_SOURCE_DIR}/external/QtColorWidgets/include)
+include_directories(
+    ${CMAKE_SOURCE_DIR}/external/QtAppSetup/src
+    ${CMAKE_SOURCE_DIR}/src/core
+    ${CMAKE_SOURCE_DIR}/src/gui
+    ${CMAKE_SOURCE_DIR}/external/QtColorWidgets/include
+)
 
 find_package(Qt${QT_VERSION_MAJOR} COMPONENTS AndroidExtras Svg REQUIRED)
 
-add_library(${PROJECT_SLUG}_android SHARED ${SOURCES})
-target_link_libraries(${PROJECT_SLUG}_android PUBLIC
+add_executable(${PROJECT_SLUG}_mobile ${SOURCES})
+#target_link_libraries(${PROJECT_SLUG}_mobile Qt5::Widgets Qt5::Qml KF5::I18n KF5::CoreAddons)
+
+#add_library(${PROJECT_SLUG}_android SHARED ${SOURCES})
+target_link_libraries(${PROJECT_SLUG}_mobile PUBLIC
     QtAppSetup
     ${LIB_NAME_CORE}
     ${LIB_NAME_GUI}
@@ -40,20 +45,22 @@ target_link_libraries(${PROJECT_SLUG}_android PUBLIC
     Qt${QT_VERSION_MAJOR}::Svg
 )
 
-set(ANDROID_PLATFORM_LEVEL ${ANDROID_PLATFORM})
-set(ANDROID_SDK "$ENV{HOME}/Android/Sdk" CACHE STRING "")
-set(PACKAGE_NAME "org.mattbas.glaxnimate")
-set(JAVA_HOME "/usr/lib/jvm/default-java" CACHE STRING "")
+#set(ANDROID_PLATFORM_LEVEL ${ANDROID_PLATFORM})
+#set(ANDROID_SDK "$ENV{HOME}/Android/Sdk" CACHE STRING "")
+#set(PACKAGE_NAME "org.mattbas.glaxnimate")
+#set(JAVA_HOME "/usr/lib/jvm/default-java" CACHE STRING "")
 string(TIMESTAMP VERSION_CODE "%s" UTC)
 
-include(qt-android-cmake/AddQtAndroidApk.cmake)
-add_qt_android_apk(
-    ${PROJECT_SLUG}_apk
-    ${PROJECT_SLUG}_android
-    NAME ${PROJECT_NAME}
-    VERSION_CODE ${VERSION_CODE}
-    PACKAGE_NAME ${PACKAGE_NAME}
-    PACKAGE_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/android
+install(TARGETS ${PROJECT_SLUG}_mobile ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})
+
+#include(qt-android-cmake/AddQtAndroidApk.cmake)
+#add_qt_android_apk(
+#    ${PROJECT_SLUG}_apk
+#    ${PROJECT_SLUG}_android
+#    NAME ${PROJECT_NAME}
+#    VERSION_CODE ${VERSION_CODE}
+#    PACKAGE_NAME ${PACKAGE_NAME}
+#    PACKAGE_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/android
     #DEPENDS
         #QtColorWidgets
         #QtHistoryLineEdit
@@ -63,7 +70,9 @@ add_qt_android_apk(
         #Qt${QT_VERSION_MAJOR}::UiTools
         #Qt${QT_VERSION_MAJOR}::Concurrent
     #INSTALL
-)
+#)
+
+
 
 # Download Twemoji
 get_target_property(ASSETS_PATH ${PROJECT_SLUG}_apk assets)
@@ -105,14 +114,14 @@ add_custom_target(
 )
 
 
-# Installs (and runs the apk)
-add_custom_target(
-    android_install
-    COMMAND adb install -r $<TARGET_PROPERTY:${PROJECT_SLUG}_apk,apk>
-    COMMAND adb shell am force-stop ${PACKAGE_NAME}
-    COMMAND adb shell am start -n ${PACKAGE_NAME}/.GlaxnimateActivity -W
-    #DEPENDS ${PROJECT_SLUG}_apk
-)
+# # Installs (and runs the apk)
+# add_custom_target(
+#     android_install
+#     COMMAND adb install -r $<TARGET_PROPERTY:${PROJECT_SLUG}_apk,apk>
+#     COMMAND adb shell am force-stop ${PACKAGE_NAME}
+#     COMMAND adb shell am start -n ${PACKAGE_NAME}/.GlaxnimateActivity -W
+#     #DEPENDS ${PROJECT_SLUG}_apk
+# )
 
 # Attaches to the logs of the running app
 add_custom_target(

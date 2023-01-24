@@ -1,6 +1,6 @@
 set_directory_properties(PROPERTIES CLEAN_NO_CUSTOM 1)
 
-if ( ANDROID )
+if ( ANDROID AND FALSE)
     get_target_property(ASSETS_PATH ${PROJECT_SLUG}_apk assets)
     file(COPY ${CMAKE_CURRENT_SOURCE_DIR}/icons/breeze-icons/icons DESTINATION ${ASSETS_PATH}/icons/)
     file(COPY ${CMAKE_CURRENT_SOURCE_DIR}/images DESTINATION ${ASSETS_PATH})
