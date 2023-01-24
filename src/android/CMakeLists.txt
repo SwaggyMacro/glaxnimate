@@ -75,22 +75,22 @@ install(TARGETS ${PROJECT_SLUG}_mobile ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})
 
 
 # Download Twemoji
-get_target_property(ASSETS_PATH ${PROJECT_SLUG}_apk assets)
-add_custom_command(
-    OUTPUT ${ASSETS_PATH}/emoji
-    COMMAND wget "https://github.com/googlefonts/noto-emoji/archive/refs/heads/main.tar.gz" -O /tmp/noto-emoji.tar.gz
-    COMMAND tar -xaf /tmp/noto-emoji.tar.gz -C /tmp noto-emoji-main/svg noto-emoji-main/png/72 noto-emoji-main/third_party/region-flags
-    COMMAND mkdir ${ASSETS_PATH}/emoji
-    COMMAND mv -T /tmp/noto-emoji-main/svg ${ASSETS_PATH}/emoji/svg
-    COMMAND mv -T /tmp/noto-emoji-main/png/72 ${ASSETS_PATH}/emoji/png
-    COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/tools/copy_emoji_flags.py /tmp/noto-emoji-main/third_party/region-flags/svg/ ${ASSETS_PATH}/emoji/svg
-    COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/tools/copy_emoji_flags.py /tmp/noto-emoji-main/third_party/region-flags/png/ ${ASSETS_PATH}/emoji/png
-)
-add_custom_target(emoji_images
-    DEPENDS ${ASSETS_PATH}/emoji
-)
-add_dependencies(${PROJECT_SLUG}_apk emoji_images)
-message(STATUS ${ASSETS_PATH}/emoji)
+# get_target_property(ASSETS_PATH ${PROJECT_SLUG}_apk assets)
+# add_custom_command(
+#     OUTPUT ${ASSETS_PATH}/emoji
+#     COMMAND wget "https://github.com/googlefonts/noto-emoji/archive/refs/heads/main.tar.gz" -O /tmp/noto-emoji.tar.gz
+#     COMMAND tar -xaf /tmp/noto-emoji.tar.gz -C /tmp noto-emoji-main/svg noto-emoji-main/png/72 noto-emoji-main/third_party/region-flags
+#     COMMAND mkdir ${ASSETS_PATH}/emoji
+#     COMMAND mv -T /tmp/noto-emoji-main/svg ${ASSETS_PATH}/emoji/svg
+#     COMMAND mv -T /tmp/noto-emoji-main/png/72 ${ASSETS_PATH}/emoji/png
+#     COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/tools/copy_emoji_flags.py /tmp/noto-emoji-main/third_party/region-flags/svg/ ${ASSETS_PATH}/emoji/svg
+#     COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/tools/copy_emoji_flags.py /tmp/noto-emoji-main/third_party/region-flags/png/ ${ASSETS_PATH}/emoji/png
+# )
+# add_custom_target(emoji_images
+#     DEPENDS ${ASSETS_PATH}/emoji
+# )
+# add_dependencies(${PROJECT_SLUG}_apk emoji_images)
+# message(STATUS ${ASSETS_PATH}/emoji)
 
 # Lists virtual devices
 add_custom_target(
