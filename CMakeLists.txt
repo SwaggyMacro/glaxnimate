@@ -27,6 +27,16 @@ set(PROJECT_MANINTAINER_NAME "Mattia Basaglia")
 set(PROJECT_MANINTAINER_EMAIL "glanimate@mattbas.org")
 set(PROJECT_MANINTAINER "${PROJECT_MANINTAINER_NAME} <${PROJECT_MANINTAINER_EMAIL}>")
 
+option(MOBILE_UI "Build the mobile user interface" OFF)
+
+if (ANDROID)
+    set(MOBILE_UI ON)
+endif()
+
+if(MOBILE_UI)
+    add_compile_definitions(MOBILE_UI)
+endif()
+
 # CMake modules
 set(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} "${CMAKE_CURRENT_SOURCE_DIR}/cmake" "${CMAKE_CURRENT_SOURCE_DIR}/external/cmake-modules")
 include(misc)

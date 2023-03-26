@@ -6,13 +6,13 @@
 using namespace glaxnimate::gui;
 using namespace glaxnimate;
 
-#ifdef Q_OS_ANDROID
+#ifdef MOBILE_UI
 
 #include <QScreen>
 
 static qreal get_mult()
 {
-#ifdef Q_OS_ANDROID_FAKE
+#ifndef Q_OS_ANDROID
     return 1;
 #else
     auto sz = QApplication::primaryScreen()->size();

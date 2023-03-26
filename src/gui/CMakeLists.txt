@@ -132,7 +132,7 @@ widgets/font/external_font_widget.ui
 widgets/font/font_loader.cpp
 )
 
-if ( NOT ANDROID )
+if ( NOT MOBILE_UI )
     list(APPEND SOURCES
         main.cpp
         cli.cpp
@@ -194,6 +194,6 @@ target_link_libraries(
 
 
 
-if ( NOT ANDROID )
+if ( NOT MOBILE_UI )
     target_link_libraries(${LIB_NAME_GUI} PUBLIC QtHistoryLineEdit )
 endif()

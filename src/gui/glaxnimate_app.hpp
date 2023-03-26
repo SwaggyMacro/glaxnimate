@@ -9,7 +9,7 @@
 #include "app/application.hpp"
 
 
-#ifdef Q_OS_ANDROID
+#ifdef MOBILE_UI
 
 namespace glaxnimate::gui {
 

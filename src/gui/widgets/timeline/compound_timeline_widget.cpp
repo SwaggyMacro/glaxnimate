@@ -506,7 +506,7 @@ void CompoundTimelineWidget::custom_context_menu(const QPoint& p)
         d->toggle_paste();
         d->menu_property.exec(glob);
     }
-#ifndef Q_OS_ANDROID
+#ifndef MOBILE_UI
     else if ( auto dn = qobject_cast<model::DocumentNode*>(item.object) )
     {
         NodeMenu(dn, d->window, this).exec(glob);

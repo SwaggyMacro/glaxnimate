@@ -16,6 +16,9 @@ set(SOURCES
     timeline_slider.cpp
 )
 
+if(NOT ANDROID)
+    add_compile_definitions(Q_OS_ANDROID_FAKE)
+endif()
 
 include_directories(
     ${CMAKE_SOURCE_DIR}/external/QtAppSetup/src
@@ -24,7 +27,9 @@ include_directories(
     ${CMAKE_SOURCE_DIR}/external/QtColorWidgets/include
 )
 
-find_package(Qt${QT_VERSION_MAJOR} COMPONENTS AndroidExtras Svg REQUIRED)
+if (ANDROID)
+    find_package(Qt${QT_VERSION_MAJOR} COMPONENTS AndroidExtras Svg REQUIRED)
+endif()
 
 add_executable(${PROJECT_SLUG}_mobile ${SOURCES})
 #target_link_libraries(${PROJECT_SLUG}_mobile Qt5::Widgets Qt5::Qml KF5::I18n KF5::CoreAddons)
@@ -41,9 +46,14 @@ target_link_libraries(${PROJECT_SLUG}_mobile PUBLIC
     Qt${QT_VERSION_MAJOR}::Widgets
     Qt${QT_VERSION_MAJOR}::UiTools
     Qt${QT_VERSION_MAJOR}::Concurrent
-    Qt${QT_VERSION_MAJOR}::AndroidExtras
-    Qt${QT_VERSION_MAJOR}::Svg
 )
+
+if (ANDROID)
+    target_link_libraries(${PROJECT_SLUG}_mobile PUBLIC
+        Qt${QT_VERSION_MAJOR}::AndroidExtras
+        Qt${QT_VERSION_MAJOR}::Svg
+    )
+endif()
 
 #set(ANDROID_PLATFORM_LEVEL ${ANDROID_PLATFORM})
 #set(ANDROID_SDK "$ENV{HOME}/Android/Sdk" CACHE STRING "")

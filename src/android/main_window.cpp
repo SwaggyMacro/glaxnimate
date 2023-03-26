@@ -805,7 +805,7 @@ public:
 
         QSize screen_size = QApplication::primaryScreen()->size();
 
-#ifdef Q_OS_ANDROID_FAKE
+#ifndef Q_OS_ANDROID
         screen_size = parent->size();
 #endif
 
@@ -1258,7 +1258,7 @@ void MainWindow::resizeEvent(QResizeEvent* e)
 {
     QMainWindow::resizeEvent(e);
 
-#ifdef Q_OS_ANDROID_FAKE
+#ifndef Q_OS_ANDROID
     d->adjust_size();
 #endif
 }
