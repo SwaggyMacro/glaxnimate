@@ -142,7 +142,7 @@ public:
         action_exit_ease.setData(QVariant::fromValue(model::KeyframeTransition::Ease));
 
         menu_keyframe.addAction(&action_kf_remove);
-        action_kf_remove.setIcon(QIcon(GlaxnimateApp::instance()->data_file("images/icons/keyframe-remove.svg")));
+        action_kf_remove.setIcon(QIcon::fromTheme("keyframe-remove"));
         connect(&action_kf_remove, &QAction::triggered, parent, &CompoundTimelineWidget::remove_keyframe);
 
 
@@ -155,7 +155,7 @@ public:
         menu_keyframe.addSeparator();
 
         menu_keyframe.addAction(&action_kf_remove_all);
-        action_kf_remove_all.setIcon(QIcon(GlaxnimateApp::instance()->data_file("images/icons/keyframe-remove.svg")));
+        action_kf_remove_all.setIcon(QIcon::fromTheme("edit-clear-all"));
         connect(&action_kf_remove_all, &QAction::triggered, parent, &CompoundTimelineWidget::remove_all_keyframes);
 
         action_enter = menu_keyframe.addSeparator();

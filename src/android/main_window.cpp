@@ -518,7 +518,7 @@ public:
         );
 
         layout_edit_actions->addWidget(action_button(
-            document_action(QIcon::fromTheme("document-send"), tr("Send to Telegram"), &Private::document_export_telegram)
+            document_action(QIcon::fromTheme("telegram"), tr("Send to Telegram"), &Private::document_export_telegram)
         ));
 
         // Spacer
@@ -963,9 +963,7 @@ public:
                     QHBoxLayout* btnlay = new QHBoxLayout();
 
                     auto btn_add_kf = new QToolButton();
-                    btn_add_kf->setIcon(
-                        QIcon(gui::GlaxnimateApp::instance()->data_file("images/icons/keyframe-add.svg"))
-                    );
+                    btn_add_kf->setIcon(QIcon::fromTheme("keyframe-add"));
                     btn_add_kf->setText(tr("Add keyframe"));
                     connect(btn_add_kf, &QToolButton::clicked, node, [anim]{
                         anim->object()->push_command(
@@ -976,9 +974,7 @@ public:
                     btnlay->addWidget(btn_add_kf);
 
                     auto btn_rm_kf = new QToolButton();
-                    btn_rm_kf->setIcon(
-                        QIcon(gui::GlaxnimateApp::instance()->data_file("images/icons/keyframe-remove.svg"))
-                    );
+                    btn_rm_kf->setIcon(QIcon::fromTheme("keyframe-remove"));
                     btn_rm_kf->setText(tr("Remove keyframe"));
                     connect(btn_rm_kf, &QToolButton::clicked, node, [anim]{
                         if ( anim->has_keyframe(anim->time()) )
@@ -993,9 +989,7 @@ public:
 
 
                     auto btn_rm_kf_all = new QToolButton();
-                    btn_rm_kf_all->setIcon(
-                        QIcon(gui::GlaxnimateApp::instance()->data_file("images/icons/keyframe-remove.svg"))
-                    );
+                    btn_rm_kf_all->setIcon(QIcon::fromTheme("edit-clear-all"));
                     btn_rm_kf_all->setText(tr("Clear Animations"));
                     connect(btn_rm_kf, &QToolButton::clicked, node, [anim]{
                         if ( anim->animated() )
