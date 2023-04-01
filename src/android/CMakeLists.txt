@@ -61,7 +61,8 @@ endif()
 #set(JAVA_HOME "/usr/lib/jvm/default-java" CACHE STRING "")
 string(TIMESTAMP VERSION_CODE "%s" UTC)
 
-install(TARGETS ${PROJECT_SLUG}_mobile ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})
+#install(TARGETS ${PROJECT_SLUG}_mobile ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})
+install(TARGETS ${PROJECT_SLUG}_mobile)
 
 #include(qt-android-cmake/AddQtAndroidApk.cmake)
 #add_qt_android_apk(
