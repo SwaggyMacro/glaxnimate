@@ -29,7 +29,7 @@
 #include "item_models/document_node_model.hpp"
 #include "widgets/dialogs/import_export_dialog.hpp"
 #include "widgets/flow_layout.hpp"
-#include "widgets/layer_view.hpp"
+#include "widgets/docks/layer_view.hpp"
 #include "style/property_delegate.hpp"
 #include "utils/pseudo_mutex.hpp"
 #include "style/scroll_area_event_filter.hpp"
@@ -200,8 +200,8 @@ public:
         action_redo->setEnabled(false);
         action_undo->setEnabled(false);        
         clear_property_widgets();
-        ui.stroke_style_widget->set_shape(nullptr);
-        ui.fill_style_widget->set_shape(nullptr);
+        ui.stroke_style_widget->set_current(nullptr);
+        ui.fill_style_widget->set_current(nullptr);
         comp = nullptr;
         current_document.reset();
         current_document_has_file = false;
@@ -1210,8 +1210,8 @@ void MainWindow::set_current_document_node(model::VisualNode* node)
             d->secondary_brush = d->current_stroke->use.get();
     }
 
-    d->ui.stroke_style_widget->set_shape(d->current_stroke);
-    d->ui.fill_style_widget->set_shape(d->current_fill);
+    d->ui.stroke_style_widget->set_current(d->current_stroke);
+    d->ui.fill_style_widget->set_current(d->current_fill);
 
 
     d->set_property_widgets(node);
@@ -1285,6 +1285,11 @@ void MainWindow::update_selection(const std::vector<model::VisualNode *> &select
 
     if ( sender() != d->layer_view )
         d->layer_view->update_selection(selected, deselected);
+}
+
+glaxnimate::gui::item_models::DocumentNodeModel* MainWindow::model() const
+{
+    return &d->document_node_model;
 }
 
 void MainWindow::open_intent(const QUrl &uri)
