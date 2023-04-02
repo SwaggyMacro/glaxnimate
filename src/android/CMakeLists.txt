@@ -32,9 +32,7 @@ if (ANDROID)
 endif()
 
 add_executable(${PROJECT_SLUG}_mobile ${SOURCES})
-#target_link_libraries(${PROJECT_SLUG}_mobile Qt5::Widgets Qt5::Qml KF5::I18n KF5::CoreAddons)
 
-#add_library(${PROJECT_SLUG}_android SHARED ${SOURCES})
 target_link_libraries(${PROJECT_SLUG}_mobile PUBLIC
     QtAppSetup
     ${LIB_NAME_CORE}
@@ -55,38 +53,15 @@ if (ANDROID)
     )
 endif()
 
-#set(ANDROID_PLATFORM_LEVEL ${ANDROID_PLATFORM})
-#set(ANDROID_SDK "$ENV{HOME}/Android/Sdk" CACHE STRING "")
-#set(PACKAGE_NAME "org.mattbas.glaxnimate")
-#set(JAVA_HOME "/usr/lib/jvm/default-java" CACHE STRING "")
 string(TIMESTAMP VERSION_CODE "%s" UTC)
 
 #install(TARGETS ${PROJECT_SLUG}_mobile ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})
 install(TARGETS ${PROJECT_SLUG}_mobile)
 
-#include(qt-android-cmake/AddQtAndroidApk.cmake)
-#add_qt_android_apk(
-#    ${PROJECT_SLUG}_apk
-#    ${PROJECT_SLUG}_android
-#    NAME ${PROJECT_NAME}
-#    VERSION_CODE ${VERSION_CODE}
-#    PACKAGE_NAME ${PACKAGE_NAME}
-#    PACKAGE_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/android
-    #DEPENDS
-        #QtColorWidgets
-        #QtHistoryLineEdit
-        #Qt${QT_VERSION_MAJOR}::Core
-        #Qt${QT_VERSION_MAJOR}::Gui
-        #Qt${QT_VERSION_MAJOR}::Widgets
-        #Qt${QT_VERSION_MAJOR}::UiTools
-        #Qt${QT_VERSION_MAJOR}::Concurrent
-    #INSTALL
-#)
-
 # Download Twemoji
 add_custom_command(
     OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/emoji
-    COMMAND rm -r /tmp/noto-emoji-main
+    COMMAND rm -r -f /tmp/noto-emoji-main
     COMMAND git clone https://github.com/googlefonts/noto-emoji.git /tmp/noto-emoji-main
     COMMAND mkdir ${CMAKE_CURRENT_BINARY_DIR}/emoji
     COMMAND mv -T /tmp/noto-emoji-main/svg ${CMAKE_CURRENT_BINARY_DIR}/emoji/svg
@@ -126,10 +101,10 @@ add_custom_target(
 # # Installs (and runs the apk)
 # add_custom_target(
 #     android_install
-#     COMMAND adb install -r $<TARGET_PROPERTY:${PROJECT_SLUG}_apk,apk>
+#     COMMAND adb install -r $<TARGET_PROPERTY:${PROJECT_SLUG}_mobile,apk>
 #     COMMAND adb shell am force-stop ${PACKAGE_NAME}
 #     COMMAND adb shell am start -n ${PACKAGE_NAME}/.GlaxnimateActivity -W
-#     #DEPENDS ${PROJECT_SLUG}_apk
+#     #DEPENDS ${PROJECT_SLUG}_mobile
 # )
 
 # Attaches to the logs of the running app

@@ -114,7 +114,7 @@ set(CMAKE_INCLUDE_CURRENT_DIR ON)
 
 # Potrace
 option(GLAXNIMATE_SYSTEM_POTRACE "Use the system potrace libarary" ON)
-if ( ANDROID OR NOT GLAXNIMATE_SYSTEM_POTRACE )
+if (NOT GLAXNIMATE_SYSTEM_POTRACE)
     message(STATUS "Using bundled potrace")
     set(CMAKE_C_COMPILE_OBJECT ${CMAKE_CXX_COMPILE_OBJECT})
     add_subdirectory(external/potrace/)
