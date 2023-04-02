@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2019-2023 Mattia Basaglia <dev@dragon.best>
+# SPDX-License-Identifier: BSD-2-Clause
+
 set(SOURCES
 
 app_info.cpp
@@ -6,22 +9,32 @@ command/structure_commands.cpp
 command/shape_commands.cpp
 command/animation_commands.cpp
 
-io/lottie/lottie_format.cpp
-io/lottie/lottie_html_format.cpp
-io/lottie/tgs_format.cpp
-io/lottie/cbor_write_json.cpp
-io/lottie/validation.cpp
+io/base.cpp
+io/binary_stream.cpp
 io/glaxnimate/glaxnimate_format.cpp
 io/glaxnimate/glaxnimate_importer.cpp
 io/glaxnimate/glaxnimate_mime.cpp
-io/svg/svg_renderer.cpp
-io/svg/svg_parser.cpp
-io/svg/detail.cpp
-io/svg/svg_format.cpp
+io/lottie/cbor_write_json.cpp
+io/lottie/lottie_format.cpp
+io/lottie/lottie_html_format.cpp
+io/lottie/tgs_format.cpp
+io/lottie/validation.cpp
 io/mime/mime_serializer.cpp
 io/raster/raster_format.cpp
 io/raster/spritesheet_format.cpp
-io/base.cpp
+io/rive/rive_format.cpp
+io/rive/rive_html_format.cpp
+io/rive/rive_loader.cpp
+io/rive/rive_serializer.cpp
+io/rive/type_def.cpp
+io/rive/type_system.cpp
+io/svg/detail.cpp
+io/svg/svg_format.cpp
+io/svg/svg_parser.cpp
+io/svg/svg_renderer.cpp
+io/avd/avd_parser.cpp
+io/avd/avd_format.cpp
+io/avd/avd_renderer.cpp
 
 math/geom.cpp
 math/polynomial.cpp

@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2019-2023 Mattia Basaglia <dev@dragon.best>
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
 #pragma once
 
 #include <QUndoCommand>
@@ -10,6 +16,7 @@ enum class Id {
     SetMultipleProperties,
     SetKeyframe,
     SetMultipleAnimated,
+    SetPositionBezier,
 
     // For additional commands, use values increadising from here
     CustomCommand,

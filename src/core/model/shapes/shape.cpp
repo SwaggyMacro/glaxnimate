@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2019-2023 Mattia Basaglia <dev@dragon.best>
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
 #include "shape.hpp"
 #include "utils/range.hpp"
 #include "styler.hpp"
@@ -193,10 +199,10 @@ std::unique_ptr<glaxnimate::model::ShapeElement> glaxnimate::model::Shape::to_pa
     return path;
 }
 
-QPainterPath glaxnimate::model::Shape::to_painter_path_impl(FrameTime) const
+QPainterPath glaxnimate::model::Shape::to_painter_path_impl(FrameTime t) const
 {
     QPainterPath p;
-//     to_bezier(t).add_to_painter_path(p);
+    to_bezier(t).add_to_painter_path(p);
     return p;
 }
 

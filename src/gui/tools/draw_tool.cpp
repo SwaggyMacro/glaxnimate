@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2019-2023 Mattia Basaglia <dev@dragon.best>
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
 #include "draw_tool.hpp"
 
 #include <QShortcut>
@@ -341,19 +347,6 @@ glaxnimate::gui::tools::DrawTool::DrawTool()
 
 glaxnimate::gui::tools::DrawTool::~DrawTool()
 {
-}
-
-void glaxnimate::gui::tools::DrawTool::key_release(const glaxnimate::gui::tools::KeyEvent& event)
-{
-    if ( d->bezier.empty() )
-        return;
-
-    if ( event.key() == Qt::Key_Shift || event.key() == Qt::Key_Control )
-    {
-        d->adjust_point_type(event.modifiers());
-        event.accept();
-        event.repaint();
-    }
 }
 
 void glaxnimate::gui::tools::DrawTool::mouse_press(const glaxnimate::gui::tools::MouseEvent& event)

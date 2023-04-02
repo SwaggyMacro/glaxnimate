@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2019-2023 Mattia Basaglia <dev@dragon.best>
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
 #include "glaxnimate_app.hpp"
 
 #include "app_info.hpp"
@@ -58,6 +64,7 @@ const QMimeData *GlaxnimateApp::get_clipboard_data()
 #include "app/settings/settings.hpp"
 #include "app/settings/palette_settings.hpp"
 #include "app/settings/keyboard_shortcuts.hpp"
+#include "app/log/listener_file.hpp"
 #include "settings/plugin_settings_group.hpp"
 #include "settings/clipboard_settings.hpp"
 #include "settings/toolbar_settings.hpp"
@@ -145,6 +152,8 @@ static void load_themes(GlaxnimateApp* app, app::settings::PaletteSettings* sett
 
 void GlaxnimateApp::on_initialize()
 {
+
+    app::log::Logger::instance().add_listener<app::log::ListenerFile>(writable_data_path("log.txt"));
     app::log::Logger::instance().add_listener<app::log::ListenerStderr>();
     store_logger = app::log::Logger::instance().add_listener<app::log::ListenerStore>();
 
@@ -171,6 +180,11 @@ void GlaxnimateApp::on_initialize_settings()
                 QT_TRANSLATE_NOOP("Settings", "Interface Language"),                        Setting::String,    curr_lang,  avail_languages(),  set_language),
         Setting("icon_theme", QT_TRANSLATE_NOOP("Settings", "Icon Theme"),  {},             Setting::String,    "",         avail_icon_themes(), ::set_icon_theme),
         Setting("startup_dialog",QT_TRANSLATE_NOOP("Settings", "Show startup dialog"), {},  Setting::Bool,      true),
+        Setting("timeline_scroll_horizontal",
+                QT_TRANSLATE_NOOP("Settings", "Horizontal Timeline Scroll"),
+                QT_TRANSLATE_NOOP("Settings", "If enabled, the timeline will scroll horizontally by default and vertically with Shift or Alt"),
+                                                                                            Setting::Bool,      false),
+        Setting("layout",            {}, {},                                                Setting::Internal,  0),
         Setting("window_state",      {}, {},                                                Setting::Internal,  QByteArray{}),
         Setting("window_geometry",   {}, {},                                                Setting::Internal,  QByteArray{}),
         Setting("timeline_splitter", {}, {},                                                Setting::Internal,  QByteArray{}),

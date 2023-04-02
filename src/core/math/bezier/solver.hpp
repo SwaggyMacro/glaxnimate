@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2019-2023 Mattia Basaglia <dev@dragon.best>
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
 #pragma once
 
 #include <array>
@@ -132,7 +138,8 @@ public:
         }
 
         std::vector<Vec> boundary_points;
-        boundary_points.push_back(points_[0]); //Add Begin and end point not the control points!
+        //Add Begin and end point not the control points!
+        boundary_points.push_back(points_[0]);
         boundary_points.push_back(points_[3]);
 
         for ( scalar e : solutions )

@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2019-2023 Mattia Basaglia <dev@dragon.best>
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
 #pragma once
 #include "base.hpp"
 
@@ -46,15 +52,6 @@ protected:
             event.repaint();
         }
         else if ( dragging )
-        {
-            update_rect(event.modifiers());
-            event.repaint();
-        }
-    }
-
-    void key_release(const KeyEvent& event) override
-    {
-        if ( dragging )
         {
             update_rect(event.modifiers());
             event.repaint();

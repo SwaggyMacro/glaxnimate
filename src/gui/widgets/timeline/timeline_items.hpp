@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2019-2023 Mattia Basaglia <dev@dragon.best>
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
 #pragma once
 
 #include <QPainter>
@@ -175,6 +181,7 @@ private:
             case model::KeyframeTransition::Hold: which = "hold"; break;
             case model::KeyframeTransition::Linear: which = "linear"; break;
             case model::KeyframeTransition::Ease: which = "ease"; break;
+            case model::KeyframeTransition::Fast: which = "fast"; break;
             case model::KeyframeTransition::Custom: which = "custom"; break;
         }
         return QIcon(app::Application::instance()->data_file(icon_name.arg(ba).arg(which)));

@@ -1,4 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+SPDX-FileCopyrightText: 2019-2023 Mattia Basaglia <dev@dragon.best>
+
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+
 <ui version="4.0">
  <class>glaxnimate::gui::GlaxnimateWindow</class>
  <widget class="QMainWindow" name="glaxnimate::gui::GlaxnimateWindow">
@@ -6,7 +13,7 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>1349</width>
+    <width>1446</width>
     <height>933</height>
    </rect>
   </property>
@@ -41,7 +48,7 @@
     <rect>
      <x>0</x>
      <y>0</y>
-     <width>1349</width>
+     <width>1446</width>
      <height>30</height>
     </rect>
    </property>
@@ -84,6 +91,7 @@
     <addaction name="separator"/>
     <addaction name="action_export"/>
     <addaction name="action_export_as"/>
+    <addaction name="action_export_sequence"/>
     <addaction name="separator"/>
     <addaction name="action_close"/>
     <addaction name="separator"/>
@@ -190,8 +198,19 @@
       <string>Tool&amp;bars</string>
      </property>
     </widget>
+    <widget class="QMenu" name="menu_layout">
+     <property name="title">
+      <string>&amp;Layout</string>
+     </property>
+     <addaction name="action_layout_custom"/>
+     <addaction name="action_layout_automatic"/>
+     <addaction name="action_layout_wide"/>
+     <addaction name="action_layout_medium"/>
+     <addaction name="action_layout_compact"/>
+    </widget>
     <addaction name="separator"/>
     <addaction name="menu_views"/>
+    <addaction name="menu_layout"/>
     <addaction name="menu_toolbars"/>
     <addaction name="action_view_zoom_in"/>
     <addaction name="action_view_zoom_out"/>
@@ -240,6 +259,7 @@
      <addaction name="action_lottie_preview"/>
      <addaction name="action_lottie_canvas_preview"/>
      <addaction name="action_svg_preview"/>
+     <addaction name="action_rive_preview"/>
     </widget>
     <addaction name="menu_render_single_frame"/>
     <addaction name="menu_web_preview"/>
@@ -1020,6 +1040,39 @@
      </property>
      <item>
       <widget class="glaxnimate::gui::SnippetListWidget" name="widget" native="true"/>
+     </item>
+    </layout>
+   </widget>
+  </widget>
+  <widget class="QDockWidget" name="dock_time_slider">
+   <property name="windowIcon">
+    <iconset theme="player-time">
+     <normaloff>.</normaloff>.</iconset>
+   </property>
+   <property name="windowTitle">
+    <string>Compact Timelime</string>
+   </property>
+   <attribute name="dockWidgetArea">
+    <number>8</number>
+   </attribute>
+   <widget class="QWidget" name="dockWidgetContents_15">
+    <layout class="QHBoxLayout" name="horizontalLayout" stretch="1,1000">
+     <item>
+      <widget class="glaxnimate::gui::FrameControlsWidget" name="play_controls_2" native="true">
+       <property name="sizePolicy">
+        <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+         <horstretch>0</horstretch>
+         <verstretch>0</verstretch>
+        </sizepolicy>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QSlider" name="scroll_time">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+      </widget>
      </item>
     </layout>
    </widget>
@@ -2155,10 +2208,85 @@
   </action>
   <action name="action_open_lottiefiles">
    <property name="icon">
-    <iconset theme="lottiefiles"/>
+    <iconset theme="lottiefiles">
+     <normaloff>.</normaloff>.</iconset>
    </property>
    <property name="text">
     <string>Import from LottieFiles...</string>
+   </property>
+  </action>
+  <action name="action_export_sequence">
+   <property name="icon">
+    <iconset theme="folder-images">
+     <normaloff>.</normaloff>.</iconset>
+   </property>
+   <property name="text">
+    <string>Export as Image Sequence...</string>
+   </property>
+  </action>
+  <action name="action_layout_custom">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="text">
+    <string>Custom</string>
+   </property>
+   <property name="toolTip">
+    <string>Customized Layout</string>
+   </property>
+  </action>
+  <action name="action_layout_automatic">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="text">
+    <string>Automatic</string>
+   </property>
+   <property name="toolTip">
+    <string>Determines the best layout based on screen size</string>
+   </property>
+  </action>
+  <action name="action_layout_wide">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="text">
+    <string>Wide</string>
+   </property>
+   <property name="toolTip">
+    <string>Layout best suited for larger screens</string>
+   </property>
+  </action>
+  <action name="action_layout_compact">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="text">
+    <string>Compact</string>
+   </property>
+   <property name="toolTip">
+    <string>Layout best suited for smaller screens</string>
+   </property>
+  </action>
+  <action name="action_rive_preview">
+   <property name="text">
+    <string>RIVE (canvas)</string>
+   </property>
+  </action>
+  <action name="action_lottiefiles_preview">
+   <property name="text">
+    <string>LottieFiles</string>
+   </property>
+  </action>
+  <action name="action_layout_medium">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="text">
+    <string>Medium</string>
+   </property>
+   <property name="toolTip">
+    <string>More compact that Wide but larger than Compact</string>
    </property>
   </action>
  </widget>
@@ -2230,7 +2358,7 @@
   <customwidget>
    <class>glaxnimate::gui::ScriptConsole</class>
    <extends>QWidget</extends>
-   <header>widgets/script_console.hpp</header>
+   <header>widgets/docks/script_console.hpp</header>
    <container>1</container>
    <slots>
     <slot>run_snippet(QString)</slot>
@@ -2239,18 +2367,18 @@
   <customwidget>
    <class>glaxnimate::gui::CustomTreeView</class>
    <extends>QTreeView</extends>
-   <header>widgets/custom_treeview.hpp</header>
+   <header>widgets/docks/custom_treeview.hpp</header>
   </customwidget>
   <customwidget>
    <class>glaxnimate::gui::CompositionTabBar</class>
    <extends>QWidget</extends>
-   <header>widgets/composition_tab_bar.hpp</header>
+   <header>widgets/tab_bar/composition_tab_bar.hpp</header>
    <container>1</container>
   </customwidget>
   <customwidget>
    <class>glaxnimate::gui::SnippetListWidget</class>
    <extends>QWidget</extends>
-   <header>widgets/snippet_list_widget.hpp</header>
+   <header>widgets/docks/snippet_list_widget.hpp</header>
    <container>1</container>
    <slots>
     <signal>run_snippet(QString)</signal>
@@ -2260,7 +2388,7 @@
   <customwidget>
    <class>glaxnimate::gui::LayerView</class>
    <extends>QTreeView</extends>
-   <header>widgets/layer_view.hpp</header>
+   <header>widgets/docks/layer_view.hpp</header>
   </customwidget>
  </customwidgets>
  <resources/>

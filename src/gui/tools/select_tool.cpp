@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2019-2023 Mattia Basaglia <dev@dragon.best>
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
 #include "base.hpp"
 
 #include <variant>
@@ -9,7 +15,7 @@
 
 #ifndef Q_OS_ANDROID
     #include "widgets/dialogs/glaxnimate_window.hpp"
-    #include "widgets/node_menu.hpp"
+    #include "widgets/menus/node_menu.hpp"
     #include "handle_menu.hpp"
 #endif
 
@@ -442,7 +448,7 @@ private:
             menu.addAction((new NodeMenu(preferred, window, &menu))->menuAction());
 
         if ( targets.handle )
-            add_property_menu_actions(this, &menu, targets.handle);
+            add_property_menu_actions(&menu, targets.handle, event.window);
 
 
         menu.exec(QCursor::pos());
@@ -458,7 +464,7 @@ private:
 
     void on_selected(graphics::DocumentScene * scene, model::VisualNode * node) override
     {
-        if ( node->has("transform") || node->is_instance<model::MainComposition>() )
+        if ( node->has("transform") || node->has("position") || node->is_instance<model::MainComposition>() )
         {
             scene->show_editors(node);
         }

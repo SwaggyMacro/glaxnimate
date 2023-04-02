@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2019-2023 Mattia Basaglia <dev@dragon.best>
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
 #pragma once
 
 #include "draw_tool_base.hpp"
@@ -27,7 +33,6 @@ public:
     void mouse_double_click(const MouseEvent& event) override;
     void paint(const PaintEvent& event) override;
     void key_press(const KeyEvent& event) override;
-    void key_release(const KeyEvent& event) override;
     void enable_event(const Event& event) override;
     void disable_event(const Event& event) override;
     void on_selected(graphics::DocumentScene * scene, model::VisualNode * node) override;

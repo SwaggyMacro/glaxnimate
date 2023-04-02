@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2019-2023 Mattia Basaglia <dev@dragon.best>
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
 #include "transform_graphics_item.hpp"
 #include <QPainter>
 #include <QGraphicsView>
@@ -101,7 +107,7 @@ public:
         target(target),
         handles{
             Handle{
-                new MoveHandle(parent, MoveHandle::Any, MoveHandle::Saltire, 12, true),
+                new MoveHandle(parent, MoveHandle::Any, MoveHandle::Saltire, 16, true),
                 &TransformGraphicsItem::Private::get_a,
                 &TransformGraphicsItem::drag_a,
                 {&transform->anchor_point, &transform->position}

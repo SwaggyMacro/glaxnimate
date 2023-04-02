@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2019-2023 Mattia Basaglia <dev@dragon.best>
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
 #include "keyframe_transition.hpp"
 #include "math/bezier/segment.hpp"
 #include "math/polynomial.hpp"
@@ -25,6 +31,9 @@ glaxnimate::model::KeyframeTransition::Descriptive glaxnimate::model::KeyframeTr
     if ( bezier_.points()[1].y() == 0 )
         return Ease;
 
+    if ( bezier_.points()[1].x() < bezier_.points()[1].y() )
+        return Fast;
+
     return Custom;
 }
 
@@ -38,6 +47,9 @@ glaxnimate::model::KeyframeTransition::Descriptive glaxnimate::model::KeyframeTr
 
     if ( bezier_.points()[2].y() == 1 )
         return Ease;
+
+    if ( bezier_.points()[2].x() > bezier_.points()[2].y() )
+        return Fast;
 
     return Custom;
 }
@@ -55,6 +67,10 @@ void glaxnimate::model::KeyframeTransition::set_before_descriptive(model::Keyfra
             break;
         case Ease:
             bezier_.set<1>(QPointF{1./3., 0});
+            hold_ = false;
+            break;
+        case Fast:
+            bezier_.set<1>(QPointF{1./6., 1./3.});
             hold_ = false;
             break;
         case Custom:
@@ -76,6 +92,10 @@ void glaxnimate::model::KeyframeTransition::set_after_descriptive(model::Keyfram
             break;
         case Ease:
             bezier_.set<2>(QPointF{2./3., 1});
+            hold_ = false;
+            break;
+        case Fast:
+            bezier_.set<2>(QPointF{5./6., 2./3.});
             hold_ = false;
             break;
         case Custom:
@@ -128,6 +148,22 @@ glaxnimate::model::KeyframeTransition::KeyframeTransition(const QPointF& before_
     : bezier_({0, 0}, before_handle, after_handle, {1,1}),
     hold_(hold)
 {}
+
+glaxnimate::model::KeyframeTransition::KeyframeTransition(
+    glaxnimate::model::KeyframeTransition::Descriptive before,
+    glaxnimate::model::KeyframeTransition::Descriptive after)
+    : KeyframeTransition()
+{
+    set_before_descriptive(before);
+    set_after_descriptive(after);
+}
+
+glaxnimate::model::KeyframeTransition::KeyframeTransition(glaxnimate::model::KeyframeTransition::Descriptive descriptive)
+    : KeyframeTransition(descriptive, descriptive)
+{
+}
+
+
 
 std::pair<glaxnimate::model::KeyframeTransition, glaxnimate::model::KeyframeTransition> glaxnimate::model::KeyframeTransition::split(double x) const
 {

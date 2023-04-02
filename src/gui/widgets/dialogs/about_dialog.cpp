@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2019-2023 Mattia Basaglia <dev@dragon.best>
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
 #include "about_dialog.hpp"
 #include "ui_about_dialog.h"
 
@@ -74,6 +80,11 @@ AboutDialog::AboutDialog(QWidget* parent)
 
     populate_io(d->table_formats_input, io::IoRegistry::instance().importers());
     populate_io(d->table_formats_output, io::IoRegistry::instance().exporters());
+
+
+    QFile authors(app::Application::instance()->data_file("AUTHORS.md"));
+    if ( authors.open(QFile::ReadOnly|QFile::Text) )
+        d->credits->setText(QString::fromUtf8(authors.readAll()));
 }
 
 AboutDialog::~AboutDialog() = default;

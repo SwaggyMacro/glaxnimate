@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2019-2023 Mattia Basaglia <dev@dragon.best>
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
 #include <QSplashScreen>
 #include <QtGlobal>
 
@@ -72,7 +78,7 @@ int main(int argc, char *argv[])
     sc.finish(&window);
     window.show();
 
-    if (args.is_defined("ipc"))
+    if ( args.is_defined("ipc") )
         window.ipc_connect(args.value("ipc").toString());
 
     if ( args.is_defined("window-size") )

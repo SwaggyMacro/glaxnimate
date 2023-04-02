@@ -1,9 +1,65 @@
+## 0.5.4
+
+* I/O:
+    * Fixed error message showing when loading a dotLottie without custom metadata
+    * Fixed loading image assets from dotLottie
+* Scripting
+    * `window.choose_option()` method that shows a dilaog to display a selection
+    * Exception from I/O plugins now properly show in the script console
+
+## 0.5.3
+
+* Editing:
+    * Added the ability to select the first bezier node from the node's context menu
+    * Setting fill / stroke / gradient updates all selected objects, not just the last selected
+    * New keyframe easing preset "Fast" (Opposite of Ease)
+    * Added conical gradients
+    * Context menu for position properties that shows a dialog to select a shape to follow
+    * Revamped the context menu for property editor handles
+    * Releasing modifier keys on edit tools no longer immediately afftects the shape
+* UI:
+    * Nicer display of color values in tree views
+    * Remove extra items from the "Move To" dialog
+    * Tweaked the "Wide" layout preset
+    * Added a "Medium" layout preset
+    * Option to choose whether the timeline scolls vertically or horizontally without modifiers
+* I/O:
+    * Various fixes to the SVG parser
+    * Added support for Android Vector Drawables
+    * Improved support for animated SVG paths
+    * Opening raster images uses the file basename as layer name
+    * Fixed plugin export
+* Bug fixes:
+    * Fixed layers created by drawing tools not having an end frame
+
 ## 0.5.2
 
+* Editing:
+    * Added support for animation following a path
+    * Select tool can now work better with ungrouped shapes
+* UI:
+    * Added menu action to export as an image sequence
+    * New layout presets, to work better on smaller screens
+    * Added shortcut settings for plugins
+* I/O:
+    * Added support for loading and saving Rive animations
+    * Improved quality of video export
+    * Added CLI options to render images without starting the GUI
+    * Fixed Loading some old Lotties
+    * Fixed loading rawr file with layer starting after 180 frames
+    * Fixed crash on SVG export
+* Scripting:
+    * Added function to render a node at a specific frame
+* Bug fixes:
+    * Fixed loading lottie with hidden stylers
+    * Fixed preview in the stroke style view
+    * Changing the duration in the startup dialog properly applies it to all layers
 * Other:
     * Added Flatpack
     * Fixed Freedesktop file naming
     * Added Freedesktop metainfo
+    * Show contributors in the about dialog
+    * Messages are not also logged to a file
 
 ## 0.5.1
 

@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2019-2023 Mattia Basaglia <dev@dragon.best>
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
 #ifndef GLAXNIMATEWINDOW_H
 #define GLAXNIMATEWINDOW_H
 
@@ -13,16 +19,13 @@
 #include "plugin/executor.hpp"
 
 #include "selection_manager.hpp"
+#include "item_models/document_node_model.hpp"
 
 
 namespace glaxnimate::plugin {
 class Plugin;
 class PluginScript;
 } // namespace plugin
-
-namespace glaxnimate::gui::item_models {
-class DocumentNodeModel;
-} // namespace item_models
 
 namespace glaxnimate::model {
 class BrushStyle;
@@ -80,6 +83,11 @@ public:
     Q_INVOKABLE void status(const QString& message) const;
 
     /**
+     * \brief Shows a dialog to pick one of the given options
+     */
+    Q_INVOKABLE QVariant choose_option(const QString& label, const QVariantMap& options, const QString& title = "") const;
+
+    /**
      * \brief Selected nodes, removing nodes that are descendants of other selected nodes
      */
     std::vector<model::VisualNode*> cleaned_selection() const override;
@@ -92,7 +100,7 @@ public:
     void ungroup_shapes();
     void move_to();
 
-    item_models::DocumentNodeModel* model() const;
+    item_models::DocumentNodeModel* model() const override;
 
     qreal current_zoom() const override;
 
@@ -147,6 +155,7 @@ public slots:
     void document_save_as();
     void document_export();
     void document_export_as();
+    void document_export_sequence();
     void view_fit();
     /**
      * \brief Copies the current selection to the clipboard

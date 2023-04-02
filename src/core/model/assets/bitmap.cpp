@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2019-2023 Mattia Basaglia <dev@dragon.best>
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
 #include "bitmap.hpp"
 #include <QPainter>
 #include <QImageWriter>
@@ -49,7 +55,7 @@ void glaxnimate::model::Bitmap::refresh(bool rebuild_embedded)
     emit loaded();
 }
 
-QByteArray glaxnimate::model::Bitmap::build_embedded(const QImage& img)
+QByteArray glaxnimate::model::Bitmap::build_embedded(const QImage& img) const
 {
     QByteArray new_data;
     QBuffer buf(&new_data);
@@ -121,6 +127,21 @@ bool glaxnimate::model::Bitmap::from_base64(const QString& data)
     return !image.isNull();
 }
 
+
+bool glaxnimate::model::Bitmap::from_raw_data(const QByteArray& data)
+{
+    QBuffer buf(const_cast<QByteArray*>(&data));
+    buf.open(QBuffer::ReadOnly);
+    auto format = QImageReader::imageFormat(&buf);
+    if ( format.isEmpty() )
+        return false;
+
+    this->format.set(format);
+    this->data.set(data);
+    return !image.isNull();
+
+}
+
 QUrl glaxnimate::model::Bitmap::to_url() const
 {
     if ( !embedded() )
@@ -178,4 +199,20 @@ void glaxnimate::model::Bitmap::set_pixmap(const QImage& pix, const QString& for
 {
     this->format.set(format);
     data.set(build_embedded(pix));
+}
+
+QByteArray glaxnimate::model::Bitmap::image_data() const
+{
+    if ( !data.get().isEmpty() )
+        return data.get();
+
+    if ( image.isNull() )
+        return {};
+
+    return build_embedded(image.toImage());
+}
+
+QSize glaxnimate::model::Bitmap::size() const
+{
+    return {width.get(), height.get()};
 }

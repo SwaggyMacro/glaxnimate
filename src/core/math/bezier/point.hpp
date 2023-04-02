@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2019-2023 Mattia Basaglia <dev@dragon.best>
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
 #pragma once
 
 #include <QPointF>
@@ -114,6 +120,10 @@ struct Point
 
     void transform(const QTransform& t);
 
+    QPointF position() const { return pos; }
 };
 
+
 } // namespace glaxnimate::math::bezier
+
+Q_DECLARE_METATYPE(glaxnimate::math::bezier::Point)

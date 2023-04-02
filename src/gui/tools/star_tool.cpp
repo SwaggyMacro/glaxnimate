@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2019-2023 Mattia Basaglia <dev@dragon.best>
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
 #include "draw_tool_drag.hpp"
 #include "model/shapes/polystar.hpp"
 #include "math/math.hpp"
@@ -69,16 +75,6 @@ protected:
         else if ( dragging && event.key() == Qt::Key_Control )
         {
             snap_angle();
-            update_shape();
-            event.repaint();
-        }
-    }
-
-    void key_release(const KeyEvent& event) override
-    {
-        if ( dragging && event.key() == Qt::Key_Control )
-        {
-            angle_from_points();
             update_shape();
             event.repaint();
         }

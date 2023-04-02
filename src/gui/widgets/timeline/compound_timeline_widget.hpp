@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2019-2023 Mattia Basaglia <dev@dragon.best>
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
 #pragma once
 
 #include <memory>
@@ -55,17 +61,14 @@ private slots:
     void custom_context_menu(const QPoint& p);
     void add_keyframe();
     void remove_keyframe();
-    void remove_all_keyframes();
     void on_scroll(int amount);
     void keyframe_action_enter();
     void keyframe_action_exit();
     void copy_keyframe();
-    void paste_keyframe();
     void collapse_index(const QModelIndex& index);
     void expand_index(const QModelIndex& index);
     void click_index ( const QModelIndex& index );
     void rows_removed( const QModelIndex& index, int first, int last );
-    void loop_keyframes();
     
 private:
     class Private;

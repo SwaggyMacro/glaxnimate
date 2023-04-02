@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2019-2023 Mattia Basaglia <dev@dragon.best>
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
 #include "enum_combo.hpp"
 
 #include <cstring>
@@ -94,6 +100,8 @@ std::pair<QString, const char*> EnumCombo::data_for(const QMetaEnum& meta_enum, 
                 return {tr("Linear"), "paint-gradient-linear"};
             case model::Gradient::Radial:
                 return {tr("Radial"), "paint-gradient-radial"};
+            case model::Gradient::Conical:
+                return {tr("Conical"), "paint-gradient-conical"};
         }
     }
 

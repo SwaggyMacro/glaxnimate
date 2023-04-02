@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2019-2023 Mattia Basaglia <dev@dragon.best>
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
 #pragma once
 
 #include <memory>
@@ -48,10 +54,10 @@ public:
         return instance;
     }
 
-    template<class T>
-    T* add_listener()
+    template<class T, class... Args>
+    T* add_listener(Args&&... args)
     {
-        listeners.push_back(std::make_unique<T>());
+        listeners.push_back(std::make_unique<T>(std::forward<Args>(args)...));
         return static_cast<T*>(listeners.back().get());
     }
 

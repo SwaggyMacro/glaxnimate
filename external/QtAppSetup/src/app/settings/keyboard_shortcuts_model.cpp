@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2019-2023 Mattia Basaglia <dev@dragon.best>
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
 #include "keyboard_shortcuts_model.hpp"
 #include "app/widgets/clearable_keysequence_edit.hpp"
 
@@ -173,6 +179,15 @@ app::settings::ShortcutAction * app::settings::KeyboardShortcutsModel::action(co
     return grp.actions[index.row()];
 }
 
+void app::settings::KeyboardShortcutsModel::begin_change_data()
+{
+    emit beginResetModel();
+}
+
+void app::settings::KeyboardShortcutsModel::end_change_data()
+{
+    emit endResetModel();
+}
 
 bool app::settings::KeyboardShortcutsFilterModel::filterAcceptsRow(int source_row, const QModelIndex& source_parent) const
 {

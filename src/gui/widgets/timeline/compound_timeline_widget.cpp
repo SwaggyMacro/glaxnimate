@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2019-2023 Mattia Basaglia <dev@dragon.best>
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
 #include "compound_timeline_widget.hpp"
 #include "ui_compound_timeline_widget.h"
 
@@ -8,6 +14,7 @@
 #include <QSignalBlocker>
 #include <QActionGroup>
 
+#include "math/bezier/meta.hpp"
 #include "model/shapes/precomp_layer.hpp"
 #include "command/animation_commands.hpp"
 #include "command/undo_macro_guard.hpp"
@@ -22,8 +29,9 @@
 #include "widgets/dialogs/keyframe_editor_dialog.hpp"
 
 #ifndef Q_OS_ANDROID
-    #include "widgets/node_menu.hpp"
+    #include "widgets/menus/node_menu.hpp"
 #endif
+#include "widgets/menus/animated_property_menu.hpp"
 
 using namespace glaxnimate::gui;
 using namespace glaxnimate;
@@ -89,24 +97,6 @@ public:
             QIcon(GlaxnimateApp::instance()->data_file("images/icons/keyframe-add.svg"))
         );
         connect(ui.action_add_keyframe, &QAction::triggered, parent, &CompoundTimelineWidget::add_keyframe);
-        action_title = menu_property.addSeparator();
-        menu_property.addAction(ui.action_add_keyframe);
-
-        menu_property.addAction(&action_kf_paste);
-        action_kf_paste.setIcon(QIcon::fromTheme("edit-paste"));
-        connect(&action_kf_paste, &QAction::triggered, parent, &CompoundTimelineWidget::paste_keyframe);
-
-        menu_property.addSeparator();
-
-        ui.action_remove_all_keyframes->setIcon(
-            QIcon(GlaxnimateApp::instance()->data_file("images/icons/keyframe-remove.svg"))
-        );
-        connect(ui.action_remove_all_keyframes, &QAction::triggered, parent, &CompoundTimelineWidget::remove_all_keyframes);
-        menu_property.addAction(ui.action_remove_all_keyframes);
-
-        action_kf_loop.setIcon(QIcon::fromTheme("media-repeat-all"));
-        connect(&action_kf_loop, &QAction::triggered, parent, &CompoundTimelineWidget::loop_keyframes);
-        menu_property.addAction(&action_kf_loop);
 
         connect(parent, &QWidget::customContextMenuRequested, parent, &CompoundTimelineWidget::custom_context_menu);
 
@@ -119,27 +109,33 @@ public:
         action_enter_hold.setIcon(QIcon(GlaxnimateApp::instance()->data_file("images/keyframe/hold.svg")));
         action_enter_linear.setIcon(QIcon(GlaxnimateApp::instance()->data_file("images/keyframe/linear.svg")));
         action_enter_ease.setIcon(QIcon(GlaxnimateApp::instance()->data_file("images/keyframe/ease.svg")));
+        action_enter_fast.setIcon(QIcon(GlaxnimateApp::instance()->data_file("images/keyframe/fast.svg")));
         action_enter_custom.setIcon(QIcon(GlaxnimateApp::instance()->data_file("images/keyframe/custom.svg")));
         action_exit_hold.setIcon(QIcon(GlaxnimateApp::instance()->data_file("images/keyframe/hold.svg")));
         action_exit_linear.setIcon(QIcon(GlaxnimateApp::instance()->data_file("images/keyframe/linear.svg")));
         action_exit_ease.setIcon(QIcon(GlaxnimateApp::instance()->data_file("images/keyframe/ease.svg")));
+        action_exit_fast.setIcon(QIcon(GlaxnimateApp::instance()->data_file("images/keyframe/fast.svg")));
         action_exit_custom.setIcon(QIcon(GlaxnimateApp::instance()->data_file("images/keyframe/custom.svg")));
 
         action_enter_hold.setActionGroup(&enter);
         action_enter_linear.setActionGroup(&enter);
         action_enter_ease.setActionGroup(&enter);
+        action_enter_fast.setActionGroup(&enter);
         action_enter_custom.setActionGroup(&enter);
         action_exit_hold.setActionGroup(&exit);
         action_exit_linear.setActionGroup(&exit);
         action_exit_ease.setActionGroup(&exit);
+        action_exit_fast.setActionGroup(&exit);
         action_exit_custom.setActionGroup(&exit);
 
         action_enter_hold.setData(QVariant::fromValue(model::KeyframeTransition::Hold));
         action_enter_linear.setData(QVariant::fromValue(model::KeyframeTransition::Linear));
         action_enter_ease.setData(QVariant::fromValue(model::KeyframeTransition::Ease));
+        action_enter_fast.setData(QVariant::fromValue(model::KeyframeTransition::Fast));
         action_exit_hold.setData(QVariant::fromValue(model::KeyframeTransition::Hold));
         action_exit_linear.setData(QVariant::fromValue(model::KeyframeTransition::Linear));
         action_exit_ease.setData(QVariant::fromValue(model::KeyframeTransition::Ease));
+        action_exit_fast.setData(QVariant::fromValue(model::KeyframeTransition::Fast));
 
         menu_keyframe.addAction(&action_kf_remove);
         action_kf_remove.setIcon(QIcon::fromTheme("keyframe-remove"));
@@ -156,7 +152,7 @@ public:
 
         menu_keyframe.addAction(&action_kf_remove_all);
         action_kf_remove_all.setIcon(QIcon::fromTheme("edit-clear-all"));
-        connect(&action_kf_remove_all, &QAction::triggered, parent, &CompoundTimelineWidget::remove_all_keyframes);
+        connect(&action_kf_remove_all, &QAction::triggered, &menu_property, &AnimatedPropertyMenu::remove_all_keyframes);
 
         action_enter = menu_keyframe.addSeparator();
         for ( QAction* ac : enter.actions() )
@@ -191,6 +187,9 @@ public:
         action_enter_ease.setText(tr("Ease"));
         action_exit_ease.setText(action_enter_ease.text());
 
+        action_enter_fast.setText(tr("Fast"));
+        action_exit_fast.setText(action_enter_fast.text());
+
         action_enter_custom.setText(tr("Custom..."));
         action_exit_custom.setText(action_enter_custom.text());
 
@@ -199,8 +198,6 @@ public:
 
         action_kf_copy.setText(tr("Copy Keyframe"));
         action_kf_paste.setText(tr("Paste Keyframe"));
-
-        action_kf_loop.setText(tr("Loop Animation"));
     }
 
     void retranslateUi(CompoundTimelineWidget* parent)
@@ -211,7 +208,7 @@ public:
 
     void clear_menu_data()
     {
-        menu_anim = nullptr;
+        menu_property.set_property(nullptr);
         menu_kf_enter = nullptr;
         menu_kf_exit = nullptr;
     }
@@ -219,19 +216,19 @@ public:
     void keyframe_action(CompoundTimelineWidget* parent, model::KeyframeBase* keyframe, bool before_transition, QAction* action)
     {
 
-        if ( !keyframe || !menu_anim )
+        if ( !keyframe || !menu_property.property() )
             return;
 
-        int index = menu_anim->keyframe_index(keyframe);
+        int index = menu_property.property()->keyframe_index(keyframe);
         if ( index == -1 )
             return;
 
         QVariant data = action->data();
         if ( data.isValid() )
         {
-            menu_anim->object()->push_command(
+            menu_property.property()->object()->push_command(
                 new command::SetKeyframeTransition(
-                    menu_anim, index, data.value<model::KeyframeTransition::Descriptive>(),
+                    menu_property.property(), index, data.value<model::KeyframeTransition::Descriptive>(),
                     before_transition ? keyframe->transition().before() : keyframe->transition().after(),
                     before_transition
                 )
@@ -243,9 +240,9 @@ public:
             keyframe_editor.setWindowModality(Qt::ApplicationModal);
             if ( keyframe_editor.exec() )
             {
-                menu_anim->object()->push_command(
+                menu_property.property()->object()->push_command(
                     new command::SetKeyframeTransition(
-                        menu_anim, index,
+                        menu_property.property(), index,
                         keyframe_editor.transition()
                     )
                 );
@@ -255,18 +252,7 @@ public:
 
     void toggle_paste()
     {
-        const QMimeData* data = QGuiApplication::clipboard()->mimeData();
-        bool enabled = false;
-        if ( menu_anim && data->hasFormat("application/x.glaxnimate-keyframe") )
-        {
-            QByteArray encoded = data->data("application/x.glaxnimate-keyframe");
-            QDataStream stream(&encoded, QIODevice::ReadOnly);
-            int type = model::PropertyTraits::Unknown;
-            stream >> type;
-            enabled = type == menu_anim->traits().type;
-        }
-
-        action_kf_paste.setEnabled(enabled);
+        action_kf_paste.setEnabled(menu_property.can_paste());
     }
 
     void emit_click(CompoundTimelineWidget* parent, QModelIndex index)
@@ -316,29 +302,28 @@ public:
     style::FixedHeightDelegate fixed_height_delegate;
     item_models::CompFilterModel comp_model;
 
-    QAction* action_title;
-    QMenu menu_property;
+    AnimatedPropertyMenu menu_property;
 
     QAction* action_enter;
     QAction* action_exit;
+    QAction action_kf_copy;
+    QAction action_kf_paste;
     QAction action_kf_remove;
     QAction action_kf_remove_all;
-    QAction action_kf_loop;
     QAction action_enter_hold;
     QAction action_enter_linear;
     QAction action_enter_ease;
+    QAction action_enter_fast;
     QAction action_enter_custom;
     QAction action_exit_hold;
     QAction action_exit_linear;
     QAction action_exit_ease;
+    QAction action_exit_fast;
     QAction action_exit_custom;
-    QAction action_kf_copy;
-    QAction action_kf_paste;
     QMenu menu_keyframe;
     QActionGroup enter{&menu_keyframe};
     QActionGroup exit{&menu_keyframe};
 
-    model::AnimatableBase* menu_anim = nullptr;
     model::KeyframeBase* menu_kf_enter = nullptr;
     model::KeyframeBase* menu_kf_exit = nullptr;
 
@@ -457,7 +442,7 @@ void CompoundTimelineWidget::custom_context_menu(const QPoint& p)
     }
 
     if ( item.property && item.property->traits().flags & model::PropertyTraits::Animated )
-        d->menu_anim = static_cast<model::AnimatableBase*>(item.property);
+        d->menu_property.set_property(static_cast<model::AnimatableBase*>(item.property));
 
     if ( d->menu_kf_exit )
     {
@@ -474,6 +459,9 @@ void CompoundTimelineWidget::custom_context_menu(const QPoint& p)
                     break;
                 case model::KeyframeTransition::Ease:
                     d->action_enter_ease.setChecked(true);
+                    break;
+                case model::KeyframeTransition::Fast:
+                    d->action_enter_fast.setChecked(true);
                     break;
                 default:
                     d->action_enter_custom.setChecked(true);
@@ -492,6 +480,9 @@ void CompoundTimelineWidget::custom_context_menu(const QPoint& p)
             case model::KeyframeTransition::Ease:
                 d->action_exit_ease.setChecked(true);
                 break;
+            case model::KeyframeTransition::Fast:
+                d->action_exit_fast.setChecked(true);
+                break;
             default:
                 d->action_exit_custom.setChecked(true);
                 break;
@@ -500,10 +491,9 @@ void CompoundTimelineWidget::custom_context_menu(const QPoint& p)
         d->toggle_paste();
         d->menu_keyframe.exec(glob);
     }
-    else if ( d->menu_anim )
+    else if ( d->menu_property.property() )
     {
-        d->action_title->setText(d->menu_anim->name());
-        d->toggle_paste();
+        d->menu_property.refresh_actions();
         d->menu_property.exec(glob);
     }
 #ifndef MOBILE_UI
@@ -516,11 +506,11 @@ void CompoundTimelineWidget::custom_context_menu(const QPoint& p)
 
 void CompoundTimelineWidget::add_keyframe()
 {
-    if ( !d->menu_anim )
+    if ( !d->menu_property.property() )
         return;
 
-    d->menu_anim->object()->push_command(
-        new command::SetKeyframe(d->menu_anim, d->ui.timeline->highlighted_time(), d->menu_anim->value(), true)
+    d->menu_property.property()->add_smooth_keyframe_undoable(
+        d->ui.timeline->highlighted_time(), d->menu_property.property()->value()
     );
 }
 
@@ -542,21 +532,11 @@ void CompoundTimelineWidget::keyframe_action_exit()
 
 void CompoundTimelineWidget::remove_keyframe()
 {
-    if ( !d->menu_kf_exit || !d->menu_anim )
+    if ( !d->menu_kf_exit || !d->menu_property.property() )
         return;
 
-    d->menu_anim->object()->document()->undo_stack().push(
-        new command::RemoveKeyframeTime(d->menu_anim, d->menu_kf_exit->time())
-    );
-}
-
-void CompoundTimelineWidget::remove_all_keyframes()
-{
-    if ( !d->menu_anim )
-        return;
-
-    d->menu_anim->object()->document()->undo_stack().push(
-        new command::RemoveAllKeyframes(d->menu_anim)
+    d->menu_property.property()->object()->document()->undo_stack().push(
+        new command::RemoveKeyframeTime(d->menu_property.property(), d->menu_kf_exit->time())
     );
 }
 
@@ -573,48 +553,24 @@ QByteArray CompoundTimelineWidget::save_state() const
 void CompoundTimelineWidget::set_controller(GlaxnimateWindow* window)
 {
     d->window = window;
+    d->menu_property.set_controller(window);
 }
 
 
 void CompoundTimelineWidget::copy_keyframe()
 {
-    if ( !d->menu_kf_exit || !d->menu_anim )
+    if ( !d->menu_kf_exit || !d->menu_property.property() )
         return;
 
     QMimeData* data = new QMimeData;
     QByteArray encoded;
     QDataStream stream(&encoded, QIODevice::WriteOnly);
-    stream << int(d->menu_anim->traits().type);
+    stream << int(d->menu_property.property()->traits().type);
     stream << d->menu_kf_exit->value();
-    /// \todo tangents for position keyframes
     data->setData("application/x.glaxnimate-keyframe", encoded);
     QGuiApplication::clipboard()->setMimeData(data);
 }
 
-void CompoundTimelineWidget::paste_keyframe()
-{
-    if ( !d->menu_anim )
-        return;
-
-    const QMimeData* data = QGuiApplication::clipboard()->mimeData();
-    if ( !data->hasFormat("application/x.glaxnimate-keyframe") )
-        return;
-
-    QByteArray encoded = data->data("application/x.glaxnimate-keyframe");
-    QDataStream stream(&encoded, QIODevice::ReadOnly);
-    int type = model::PropertyTraits::Unknown;
-    stream >> type;
-    if ( type != d->menu_anim->traits().type )
-        return;
-
-    QVariant value;
-    stream >> value;
-    /// \todo tangents for position keyframes
-
-    d->menu_anim->object()->push_command(
-        new command::SetKeyframe(d->menu_anim, d->ui.timeline->highlighted_time(), value, true)
-    );
-}
 
 void CompoundTimelineWidget::collapse_index(const QModelIndex& index)
 {
@@ -755,17 +711,4 @@ QModelIndex glaxnimate::gui::CompoundTimelineWidget::current_index_raw() const
 QModelIndex glaxnimate::gui::CompoundTimelineWidget::current_index_filtered() const
 {
     return d->ui.properties->currentIndex();
-}
-
-void glaxnimate::gui::CompoundTimelineWidget::loop_keyframes()
-{
-    if ( !d->menu_anim || d->menu_anim->keyframe_count() < 1 )
-        return;
-
-    d->menu_anim->object()->push_command(new command::SetKeyframe(
-        d->menu_anim,
-        d->menu_anim->object()->document()->main()->animation->last_frame.get(),
-        d->menu_anim->keyframe(0)->value(),
-        true
-    ));
 }

@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2019-2023 Mattia Basaglia <dev@dragon.best>
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
 #include "glaxnimate_window.hpp"
 #include "glaxnimate_window_p.hpp"
 
@@ -11,6 +17,7 @@
 #include "app/widgets/settings_dialog.hpp"
 #include "app_info.hpp"
 #include "settings/clipboard_settings.hpp"
+#include "export_image_sequence_dialog.hpp"
 
 
 GlaxnimateWindow::GlaxnimateWindow(bool restore_state, bool debug, QWidget *parent, Qt::WindowFlags flags)
@@ -72,6 +79,11 @@ void GlaxnimateWindow::document_export_as()
         d->status_message(tr("File exported"));
     else
         d->status_message(tr("Could not export file"), 0);
+}
+
+void GlaxnimateWindow::document_export_sequence()
+{
+    ExportImageSequenceDialog(d->current_document.get(), d->export_options.path, this).exec();
 }
 
 void GlaxnimateWindow::document_open_dialog()
@@ -178,6 +190,11 @@ void GlaxnimateWindow::warning ( const QString& message, const QString& title ) 
 void GlaxnimateWindow::status ( const QString& message ) const
 {
     d->status_message(message);
+}
+
+QVariant GlaxnimateWindow::choose_option(const QString& label, const QVariantMap& options, const QString& title) const
+{
+    return d->choose_option(label, options, title);
 }
 
 void GlaxnimateWindow::save_frame_bmp()

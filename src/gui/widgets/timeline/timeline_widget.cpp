@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2019-2023 Mattia Basaglia <dev@dragon.best>
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
 #include "timeline_widget.hpp"
 
 #include <QScrollBar>
@@ -344,7 +350,15 @@ void TimelineWidget::wheelEvent(QWheelEvent* event)
     }
     else
     {
-        if ( event->modifiers() & Qt::ShiftModifier )
+        bool horizontal = event->modifiers() & (Qt::ShiftModifier|Qt::AltModifier);
+        if ( app::settings::get<bool>("ui", "timeline_scroll_horizontal") )
+            horizontal = !horizontal;
+
+        if ( horizontal )
+        {
+            QApplication::sendEvent(horizontalScrollBar(), event);
+        }
+        else
         {
             int row = (verticalScrollBar()->value() + d->header_height) / d->row_height;
             if ( event->angleDelta().y() > 0 && !event->inverted() )
@@ -352,10 +366,6 @@ void TimelineWidget::wheelEvent(QWheelEvent* event)
             else
                 row += 1;
             emit scrolled(row);
-        }
-        else
-        {
-            QApplication::sendEvent(horizontalScrollBar(), event);
         }
     }
 }

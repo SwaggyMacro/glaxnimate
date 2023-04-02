@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2019-2023 Mattia Basaglia <dev@dragon.best>
+# SPDX-License-Identifier: BSD-2-Clause
+
 set(SOURCES
 
 glaxnimate_app.cpp
@@ -61,10 +64,17 @@ widgets/dialogs/color_quantization_dialog.cpp
 widgets/dialogs/color_quantization_dialog.ui
 widgets/dialogs/startup_dialog.cpp
 widgets/dialogs/startup_dialog.ui
+widgets/dialogs/export_image_sequence_dialog.cpp
+widgets/dialogs/export_image_sequence_dialog.ui
+widgets/dialogs/select_shape_dialog.cpp
+widgets/dialogs/select_shape_dialog.ui
+widgets/dialogs/follow_path_dialog.cpp
+widgets/dialogs/follow_path_dialog.ui
 
 widgets/lottiefiles/lottiefiles_search_dialog.cpp
 widgets/lottiefiles/lottiefiles_search_dialog.ui
 widgets/lottiefiles/search_result.cpp
+widgets/lottiefiles/graphql.cpp
 
 widgets/timeline/keyframe_transition_widget.cpp
 widgets/timeline/keyframe_editor_widget.cpp
@@ -94,10 +104,10 @@ widgets/spin2d.cpp
 widgets/enum_combo.cpp
 widgets/window_message_widget.cpp
 widgets/window_message_widget.ui
-widgets/tab_bar_close_button.cpp
-widgets/clickable_tab_bar.cpp
-widgets/composition_tab_bar.cpp
-widgets/layer_view.cpp
+widgets/tab_bar/tab_bar_close_button.cpp
+widgets/tab_bar/clickable_tab_bar.cpp
+widgets/tab_bar/composition_tab_bar.cpp
+widgets/docks/layer_view.cpp
 
 widgets/settings/plugin_settings_widget.cpp
 widgets/settings/plugin_settings_widget.ui
@@ -154,11 +164,12 @@ if ( NOT MOBILE_UI )
         widgets/dialogs/gw_impl_debug.cpp
         widgets/dialogs/gw_impl_selection.cpp
 
-        widgets/script_console.cpp
-        widgets/script_console.ui
-        widgets/snippet_list_widget.cpp
-        widgets/snippet_list_widget.ui
-        widgets/node_menu.cpp
+        widgets/docks/script_console.cpp
+        widgets/docks/script_console.ui
+        widgets/docks/snippet_list_widget.cpp
+        widgets/docks/snippet_list_widget.ui
+        widgets/menus/node_menu.cpp
+        widgets/menus/animated_property_menu.cpp
     )
 endif()
 

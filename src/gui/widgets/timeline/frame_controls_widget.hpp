@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2019-2023 Mattia Basaglia <dev@dragon.best>
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
 #ifndef FRAMECONTROLSWIDGET_H
 #define FRAMECONTROLSWIDGET_H
 
@@ -44,6 +50,9 @@ signals:
     void play_started();
     void play_stopped();
     void loop_changed(bool b);
+    void min_changed(int min);
+    void max_changed(int max);
+    void fps_changed(qreal fps);
 
 private slots:
     void play_toggled(bool play);

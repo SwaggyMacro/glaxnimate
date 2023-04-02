@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2019-2023 Mattia Basaglia <dev@dragon.best>
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
 #include <pybind11/operators.h>
 
 #include "model/document.hpp"
@@ -33,6 +39,7 @@
 #include "io/raster/raster_mime.hpp"
 #include "io/svg/svg_format.hpp"
 #include "io/svg/svg_renderer.hpp"
+#include "io/rive/rive_format.hpp"
 
 
 #include "plugin/io.hpp"
@@ -91,6 +98,9 @@ void define_io(py::module& m)
     py::class_<io::raster::RasterMime, io::mime::MimeSerializer>(io, "RasterMime")
         .def_static("render_frame", &io::raster::RasterMime::to_image, to_image_docstring)
         .def_static("render_frame", &doc_to_image, to_image_docstring)
+        .def_static("render_frame", &io::raster::RasterMime::frame_to_image,
+                    "Renders the given frame to image",
+                    py::arg("node"), py::arg("frame"))
     ;
 
     using Fac = io::IoRegistry;
@@ -127,6 +137,13 @@ void define_io(py::module& m)
     ;
 
     register_from_meta<plugin::IoFormat, io::ImportExport>(io);
+
+
+    register_from_meta<io::rive::RiveFormat, io::ImportExport>(io)
+        .def("to_json_data", [](io::rive::RiveFormat& self, const QByteArray& data){
+            return self.to_json(data).toJson();
+        }, py::arg("binary_data"))
+    ;
 }
 
 
@@ -137,6 +154,7 @@ void define_animatable(py::module& m)
         .value("Hold", model::KeyframeTransition::Hold)
         .value("Linear", model::KeyframeTransition::Linear)
         .value("Ease", model::KeyframeTransition::Ease)
+        .value("Fast", model::KeyframeTransition::Fast)
         .value("Custom", model::KeyframeTransition::Custom)
     ;
     kt
@@ -173,6 +191,7 @@ void define_animatable(py::module& m)
                 new command::RemoveKeyframeTime(&a, time)
             );
         }, py::arg("time"))
+        .def("clear_keyframes", &model::AnimatableBase::clear_keyframes_undoable, py::arg("value") = py::none())
     ;
 }
 
@@ -441,7 +460,8 @@ void register_py_module(py::module& glaxnimate_module)
     register_constructible<model::MainComposition, model::Composition>(model);
 
     define_animatable(model);
-    register_animatable<QPointF>(detail);
+    register_from_meta<model::detail::AnimatedPropertyPosition, model::AnimatableBase>(detail);
+    register_animatable<QPointF, model::detail::AnimatedPropertyPosition>(detail);
     register_animatable<QSizeF>(detail);
     register_animatable<QVector2D>(detail);
     register_animatable<QColor>(detail);

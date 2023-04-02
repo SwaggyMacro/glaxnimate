@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2019-2023 Mattia Basaglia <dev@dragon.best>
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
 #pragma once
 
 #include "model/assets/brush_style.hpp"
@@ -51,7 +57,8 @@ public:
     enum GradientType
     {
         Linear = 1,
-        Radial = 2
+        Radial = 2,
+        Conical = 3
     };
 
     Q_ENUM(GradientType)

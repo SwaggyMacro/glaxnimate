@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2019-2023 Mattia Basaglia <dev@dragon.best>
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
 #include "detail.hpp"
 
 
@@ -10,6 +16,8 @@ const std::map<QString, QString> glaxnimate::io::svg::detail::xmlns = {
     {"sodipodi", "http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"},
     {"inkscape", "http://www.inkscape.org/namespaces/inkscape"},
     {"xlink", "http://www.w3.org/1999/xlink"},
+    {"android", "http://schemas.android.com/apk/res/android"},
+    {"aapt", "http://schemas.android.com/aapt"},
 };
 
 const std::unordered_set<QString> glaxnimate::io::svg::detail::css_atrrs = {

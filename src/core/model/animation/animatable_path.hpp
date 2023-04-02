@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2019-2023 Mattia Basaglia <dev@dragon.best>
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
 #pragma once
 
 #include <set>
@@ -43,9 +49,9 @@ public:
         return false;
     }
 
-    value_type lerp(reference other, double t) const
+    value_type lerp(const Keyframe<math::bezier::Bezier>& other, double t) const
     {
-        return value_.lerp(other, this->transition().lerp_factor(t));
+        return value_.lerp(other.get(), this->transition().lerp_factor(t));
     }
 
 private:

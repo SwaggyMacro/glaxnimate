@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2019-2023 Mattia Basaglia <dev@dragon.best>
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
 #include "animation_container.hpp"
 #include "model/factory.hpp"
 #include "model/document.hpp"
@@ -53,4 +59,15 @@ void glaxnimate::model::AnimationContainer::stretch_time(qreal multiplier)
     Object::stretch_time(multiplier);
     first_frame.set(first_frame.get() * multiplier);
     last_frame.set(last_frame.get() * multiplier);
+}
+
+
+bool glaxnimate::model::AnimationContainer::validate_first_frame(int f) const
+{
+    return f >= 0 && (last_frame.get() == -1 || f < last_frame.get());
+}
+
+bool glaxnimate::model::AnimationContainer::validate_last_frame(int f) const
+{
+    return f >= 0 && f > first_frame.get();
 }

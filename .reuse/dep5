@@ -1,0 +1,34 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: Glaxnimate
+Upstream-Contact: Mattia Basaglia <dev@dragon.best>
+Source: https://glaxnimate.mattbas.org/
+
+# Sample paragraph, commented out:
+#
+# Files: src/*
+# Copyright: $YEAR $NAME <$CONTACT>
+# License: ...
+
+Files: README.md CONTRIBUTING.md src/python/README.md
+Copyright: 2019 Mattia Basaglia <dev@dragon.best>
+License: CC-BY-SA-4.0
+
+Files: AUTHORS.md CHANGELOG.md
+Copyright: none
+License: CC0-1.0
+
+Files: src/python/MANIFEST.in.in src/python/build-requirements.txt
+Copyright: none
+License: CC0-1.0
+
+Files: src/android/android/res/drawable-*/*.png
+Copyright: 2019 Mattia Basaglia <dev@dragon.best>
+License: CC-BY-SA-4.0
+
+Files: src/android/android/gradlew src/android/android/gradlew.bat src/android/android/gradle/wrapper/gradle-wrapper.jar
+Copyright: The Gradle authors and 2019 Mattia Basaglia <dev@dragon.best>
+License: Apache-2.0
+
+Files: src/gui/emoji/tools/emoji-test.txt
+Copyright: 2020 Unicode®, Inc.
+License: LicenseRef-UnicodeTermsOfUse

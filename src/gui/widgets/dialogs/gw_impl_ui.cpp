@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2019-2023 Mattia Basaglia <dev@dragon.best>
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
 #include "glaxnimate_window_p.hpp"
 
 #include <QComboBox>
@@ -7,6 +13,8 @@
 #include <QLabel>
 #include <QPushButton>
 #include <QActionGroup>
+#include <QScreen>
+#include <QDialogButtonBox>
 
 #include "app/settings/keyboard_shortcuts.hpp"
 
@@ -32,7 +40,7 @@
 
 #include "widgets/view_transform_widget.hpp"
 #include "widgets/flow_layout.hpp"
-#include "widgets/node_menu.hpp"
+#include "widgets/menus/node_menu.hpp"
 #include "widgets/shape_style/shape_style_preview_widget.hpp"
 
 #include "style/better_elide_delegate.hpp"
@@ -210,10 +218,12 @@ void GlaxnimateWindow::Private::init_actions()
     connect(ui.action_delete, &QAction::triggered, parent, &GlaxnimateWindow::delete_selected);
     connect(ui.action_export, &QAction::triggered, parent, &GlaxnimateWindow::document_export);
     connect(ui.action_export_as, &QAction::triggered, parent, &GlaxnimateWindow::document_export_as);
+    connect(ui.action_export_sequence, &QAction::triggered, parent, &GlaxnimateWindow::document_export_sequence);
     connect(ui.action_document_cleanup, &QAction::triggered, parent, [this]{cleanup_document();});
     connect(ui.action_timing, &QAction::triggered, parent, [this]{
         TimingDialog(current_document.get(), this->parent).exec();
     });
+
     connect(ui.action_play, &QAction::triggered, ui.play_controls, &FrameControlsWidget::toggle_play);
     connect(ui.play_controls, &FrameControlsWidget::play_started, parent, [this]{
         ui.action_play->setText(tr("Pause"));
@@ -231,6 +241,23 @@ void GlaxnimateWindow::Private::init_actions()
     connect(ui.action_frame_last, &QAction::triggered, ui.play_controls, &FrameControlsWidget::go_last);
     connect(ui.play_controls, &FrameControlsWidget::loop_changed, ui.action_play_loop, &QAction::setChecked);
     connect(ui.action_play_loop, &QAction::triggered, ui.play_controls, &FrameControlsWidget::set_loop);
+
+    connect(ui.play_controls,   &FrameControlsWidget::min_changed,    ui.play_controls_2, &FrameControlsWidget::set_min);
+    connect(ui.play_controls,   &FrameControlsWidget::max_changed,    ui.play_controls_2, &FrameControlsWidget::set_max);
+    connect(ui.play_controls,   &FrameControlsWidget::fps_changed,    ui.play_controls_2, &FrameControlsWidget::set_fps);
+    connect(ui.play_controls,   &FrameControlsWidget::play_started,   ui.play_controls_2, &FrameControlsWidget::play);
+    connect(ui.play_controls,   &FrameControlsWidget::play_stopped,   ui.play_controls_2, &FrameControlsWidget::pause);
+    connect(ui.play_controls,   &FrameControlsWidget::loop_changed,   ui.play_controls_2, &FrameControlsWidget::set_loop);
+    connect(ui.play_controls,   &FrameControlsWidget::frame_selected, ui.play_controls_2, &FrameControlsWidget::set_frame);
+    connect(ui.play_controls_2, &FrameControlsWidget::play_started,   ui.play_controls,   &FrameControlsWidget::play);
+    connect(ui.play_controls_2, &FrameControlsWidget::play_stopped,   ui.play_controls,   &FrameControlsWidget::pause);
+    connect(ui.play_controls_2, &FrameControlsWidget::loop_changed,   ui.play_controls,   &FrameControlsWidget::set_loop);
+    connect(ui.play_controls_2, &FrameControlsWidget::frame_selected, ui.play_controls,   &FrameControlsWidget::set_frame);
+    connect(ui.play_controls, &FrameControlsWidget::min_changed, ui.scroll_time, &QSlider::setMinimum);
+    connect(ui.play_controls, &FrameControlsWidget::max_changed, ui.scroll_time, &QSlider::setMaximum);
+    connect(ui.play_controls, &FrameControlsWidget::frame_selected, ui.scroll_time, &QSlider::setValue);
+    connect(ui.scroll_time, &QSlider::valueChanged, ui.play_controls_2, &FrameControlsWidget::frame_selected);
+
     connect(ui.action_metadata, &QAction::triggered, parent, [this]{
         DocumentMetadataDialog(current_document.get(), this->parent).exec();
     });
@@ -241,6 +268,7 @@ void GlaxnimateWindow::Private::init_actions()
     connect(ui.action_lottie_preview, &QAction::triggered, parent, [this]{preview_lottie("svg");});
     connect(ui.action_lottie_canvas_preview, &QAction::triggered, parent, [this]{preview_lottie("canvas");});
     connect(ui.action_svg_preview, &QAction::triggered, parent, [this]{preview_svg();});
+    connect(ui.action_rive_preview, &QAction::triggered, parent, [this]{preview_rive();});
     connect(ui.action_new_precomp, &QAction::triggered, parent, [this]{add_composition();});
     connect(ui.action_new_precomp_selection, &QAction::triggered, parent, [this]{
         objects_to_new_composition(comp, cleaned_selection(), &comp->shapes, -1);
@@ -262,7 +290,6 @@ void GlaxnimateWindow::Private::init_actions()
     connect(ui.action_text_remove_from_path, &QAction::triggered, parent, [this]{text_remove_from_path();});
     connect(ui.action_insert_emoji, &QAction::triggered, parent, [this]{insert_emoji();});
     connect(ui.action_open_lottiefiles, &QAction::triggered, parent, [this]{import_from_lottiefiles();});
-
 
     // Undo Redo
     QObject::connect(ui.action_redo, &QAction::triggered, &parent->undo_group(), &QUndoGroup::redo);
@@ -304,6 +331,7 @@ tools::Tool* GlaxnimateWindow::Private::init_tools_ui()
             dock_tools_layout->addWidget(button);
 
             QWidget* widget = tool.second->get_settings_widget();
+            widget->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Ignored);
             ui.tool_settings_widget->addWidget(widget);
 
             if ( !to_activate )
@@ -568,33 +596,169 @@ void GlaxnimateWindow::Private::init_docks()
     ui.dock_align_grid->addItem(new QSpacerItem(0, 0, QSizePolicy::Minimum, QSizePolicy::Expanding),        row, 0);
     ui.dock_align->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Preferred);
 
-    // Arrange docks
+    // Layout
+    QActionGroup *layout_actions = new QActionGroup(parent);
+    layout_actions->setExclusive(true);
+    for ( const auto& action : ui.menu_layout->actions() )
+    {
+        action->setActionGroup(layout_actions);
+        connect(action, &QAction::triggered, parent, [this]{layout_update();});
+    }
+
+    auto preset = LayoutPreset(app::settings::get<int>("ui", "layout"));
+
+    switch ( preset )
+    {
+        case LayoutPreset::Unknown:
+        case LayoutPreset::Auto:
+            layout_auto();
+            break;
+        case LayoutPreset::Wide:
+            layout_wide();
+            break;
+        case LayoutPreset::Compact:
+            layout_compact();
+            break;
+        case LayoutPreset::Medium:
+            layout_medium();
+            break;
+        case LayoutPreset::Custom:
+            layout_auto();
+            app::settings::set("ui", "layout", int(LayoutPreset::Custom));
+            ui.action_layout_custom->setChecked(true);
+            break;
+    }
+}
+
+void GlaxnimateWindow::Private::layout_update()
+{
+    if ( ui.action_layout_wide->isChecked() )
+        layout_wide();
+    else if ( ui.action_layout_compact->isChecked() )
+        layout_compact();
+    else if ( ui.action_layout_custom->isChecked() )
+        layout_custom();
+    else if ( ui.action_layout_medium->isChecked() )
+        layout_medium();
+    else
+        layout_auto();
+}
+
+void GlaxnimateWindow::Private::layout_medium()
+{
+    // Bottom
+    parent->addDockWidget(Qt::BottomDockWidgetArea, ui.dock_timeline);
+    parent->tabifyDockWidget(ui.dock_timeline, ui.dock_properties);
+    parent->tabifyDockWidget(ui.dock_properties, ui.dock_script_console);
+    parent->tabifyDockWidget(ui.dock_script_console, ui.dock_logs);
+    parent->tabifyDockWidget(ui.dock_logs, ui.dock_time_slider);
+    ui.dock_timeline->raise();
+    ui.dock_time_slider->setVisible(false);
+    ui.dock_timeline->setVisible(true);
+    ui.dock_properties->setVisible(true);
+
+    parent->addDockWidget(Qt::BottomDockWidgetArea, ui.dock_snippets);
+
+    // Bottom Right
     parent->addDockWidget(Qt::BottomDockWidgetArea, ui.dock_layers);
     parent->tabifyDockWidget(ui.dock_layers, ui.dock_gradients);
     parent->tabifyDockWidget(ui.dock_gradients, ui.dock_swatches);
     parent->tabifyDockWidget(ui.dock_swatches, ui.dock_assets);
     ui.dock_gradients->raise();
+    ui.dock_gradients->setVisible(true);
     ui.dock_assets->setVisible(false);
     ui.dock_swatches->setVisible(false);
+    ui.dock_layers->setVisible(true);
 
-    parent->tabifyDockWidget(ui.dock_timeline, ui.dock_properties);
-    parent->tabifyDockWidget(ui.dock_properties, ui.dock_script_console);
-    parent->tabifyDockWidget(ui.dock_script_console, ui.dock_logs);
-    ui.dock_timeline->raise();
 
+    // Right
+    parent->addDockWidget(Qt::RightDockWidgetArea, ui.dock_colors);
     parent->tabifyDockWidget(ui.dock_colors, ui.dock_stroke);
     parent->tabifyDockWidget(ui.dock_stroke, ui.dock_undo);
     ui.dock_colors->raise();
+    ui.dock_colors->setVisible(true);
+    ui.dock_stroke->setVisible(true);
+    ui.dock_undo->setVisible(true);
 
 
+    // Left
+    parent->addDockWidget(Qt::LeftDockWidgetArea, ui.dock_tools);
+
+    parent->addDockWidget(Qt::LeftDockWidgetArea, ui.dock_tool_options);
     parent->tabifyDockWidget(ui.dock_tool_options, ui.dock_align);
     ui.dock_tool_options->raise();
+    ui.dock_tool_options->setVisible(true);
+    ui.dock_align->setVisible(true);
 
+    // Resize
     parent->resizeDocks({ui.dock_snippets}, {1}, Qt::Horizontal);
     parent->resizeDocks({ui.dock_layers}, {1}, Qt::Horizontal);
     parent->resizeDocks({ui.dock_tools}, {200}, Qt::Horizontal);
     parent->resizeDocks({ui.dock_tool_options, ui.dock_align, ui.dock_tools}, {1, 1, 4000}, Qt::Vertical);
-    parent->resizeDocks({ui.dock_timeline}, {parent->height()/3}, Qt::Vertical);
+    parent->resizeDocks({ui.dock_timeline}, {300}, Qt::Vertical);
+    ui.dock_script_console->setVisible(false);
+    ui.dock_logs->setVisible(false);
+    ui.dock_tools->setVisible(false);
+    ui.dock_snippets->setVisible(false);
+
+    // Resize parent to have a reasonable default size
+    parent->resize(1440, 900);
+
+    app::settings::set("ui", "layout", int(LayoutPreset::Medium));
+    ui.action_layout_medium->setChecked(true);
+}
+
+void GlaxnimateWindow::Private::layout_wide()
+{
+    // Bottom
+    parent->addDockWidget(Qt::BottomDockWidgetArea, ui.dock_timeline);
+    parent->tabifyDockWidget(ui.dock_timeline, ui.dock_properties);
+    parent->tabifyDockWidget(ui.dock_properties, ui.dock_script_console);
+    parent->tabifyDockWidget(ui.dock_script_console, ui.dock_logs);
+    parent->tabifyDockWidget(ui.dock_logs, ui.dock_time_slider);
+    ui.dock_timeline->raise();
+    ui.dock_time_slider->setVisible(false);
+    ui.dock_timeline->setVisible(true);
+    ui.dock_properties->setVisible(true);
+
+    parent->addDockWidget(Qt::BottomDockWidgetArea, ui.dock_snippets);
+
+    // Bottom Right
+    parent->addDockWidget(Qt::BottomDockWidgetArea, ui.dock_layers);
+    parent->tabifyDockWidget(ui.dock_layers, ui.dock_gradients);
+    parent->tabifyDockWidget(ui.dock_gradients, ui.dock_swatches);
+    parent->tabifyDockWidget(ui.dock_swatches, ui.dock_assets);
+    ui.dock_gradients->raise();
+    ui.dock_gradients->setVisible(true);
+    ui.dock_assets->setVisible(false);
+    ui.dock_swatches->setVisible(false);
+    ui.dock_layers->setVisible(true);
+
+
+    // Right
+    parent->addDockWidget(Qt::RightDockWidgetArea, ui.dock_colors);
+    parent->tabifyDockWidget(ui.dock_colors, ui.dock_stroke);
+    parent->tabifyDockWidget(ui.dock_stroke, ui.dock_undo);
+    ui.dock_colors->raise();
+    ui.dock_colors->setVisible(true);
+    ui.dock_stroke->setVisible(true);
+    ui.dock_undo->setVisible(true);
+
+
+    // Left
+    parent->addDockWidget(Qt::LeftDockWidgetArea, ui.dock_tools);
+
+    parent->addDockWidget(Qt::LeftDockWidgetArea, ui.dock_tool_options);
+    parent->addDockWidget(Qt::LeftDockWidgetArea, ui.dock_align);
+    ui.dock_tool_options->setVisible(true);
+    ui.dock_align->setVisible(true);
+
+    // Resize
+    parent->resizeDocks({ui.dock_snippets}, {1}, Qt::Horizontal);
+    parent->resizeDocks({ui.dock_layers}, {1}, Qt::Horizontal);
+    parent->resizeDocks({ui.dock_tools}, {200}, Qt::Horizontal);
+    parent->resizeDocks({ui.dock_tool_options, ui.dock_align, ui.dock_tools}, {1, 1, 4000}, Qt::Vertical);
+    parent->resizeDocks({ui.dock_timeline}, {1080/3}, Qt::Vertical);
     ui.dock_script_console->setVisible(false);
     ui.dock_logs->setVisible(false);
     ui.dock_tools->setVisible(false);
@@ -602,6 +766,87 @@ void GlaxnimateWindow::Private::init_docks()
 
     // Resize parent to have a reasonable default size
     parent->resize(1920, 1080);
+
+    app::settings::set("ui", "layout", int(LayoutPreset::Wide));
+    ui.action_layout_wide->setChecked(true);
+}
+
+void GlaxnimateWindow::Private::layout_compact()
+{
+    // Bottom
+    parent->addDockWidget(Qt::BottomDockWidgetArea, ui.dock_time_slider);
+    parent->tabifyDockWidget(ui.dock_time_slider, ui.dock_timeline);
+    parent->tabifyDockWidget(ui.dock_timeline, ui.dock_script_console);
+    parent->tabifyDockWidget(ui.dock_script_console, ui.dock_logs);
+    ui.dock_time_slider->raise();
+    ui.dock_time_slider->setVisible(true);
+    ui.dock_timeline->setVisible(false);
+    ui.dock_logs->setVisible(false);
+
+    parent->addDockWidget(Qt::BottomDockWidgetArea, ui.dock_snippets);
+
+    // Right
+    parent->addDockWidget(Qt::RightDockWidgetArea, ui.dock_colors);
+    parent->tabifyDockWidget(ui.dock_colors, ui.dock_stroke);
+    parent->tabifyDockWidget(ui.dock_stroke, ui.dock_layers);
+    parent->tabifyDockWidget(ui.dock_layers, ui.dock_properties);
+    parent->tabifyDockWidget(ui.dock_properties, ui.dock_undo);
+    parent->tabifyDockWidget(ui.dock_undo, ui.dock_gradients);
+    parent->tabifyDockWidget(ui.dock_gradients, ui.dock_swatches);
+    parent->tabifyDockWidget(ui.dock_swatches, ui.dock_assets);
+    ui.dock_colors->raise();
+    ui.dock_colors->setVisible(true);
+    ui.dock_stroke->setVisible(true);
+    ui.dock_gradients->setVisible(false);
+    ui.dock_assets->setVisible(false);
+    ui.dock_swatches->setVisible(false);
+    ui.dock_undo->setVisible(false);
+    ui.dock_properties->setVisible(true);
+    ui.dock_layers->setVisible(true);
+
+    // Left
+    parent->addDockWidget(Qt::LeftDockWidgetArea, ui.dock_tools);
+
+    parent->addDockWidget(Qt::LeftDockWidgetArea, ui.dock_tool_options);
+    parent->tabifyDockWidget(ui.dock_tool_options, ui.dock_align);
+    ui.dock_tool_options->raise();
+    ui.dock_tool_options->setVisible(true);
+    ui.dock_align->setVisible(true);
+
+    // Resize
+    parent->resizeDocks({ui.dock_tool_options, ui.dock_align, ui.dock_tools}, {1, 1, 4000}, Qt::Vertical);
+    parent->resizeDocks({ui.dock_time_slider}, {64}, Qt::Vertical);
+    ui.dock_script_console->setVisible(false);
+    ui.dock_logs->setVisible(false);
+    ui.dock_tools->setVisible(false);
+    ui.dock_snippets->setVisible(false);
+
+    // Resize parent to have a reasonable default size
+    parent->resize(1366, 768);
+
+    app::settings::set("ui", "layout", int(LayoutPreset::Compact));
+    ui.action_layout_compact->setChecked(true);
+}
+
+void GlaxnimateWindow::Private::layout_auto()
+{
+    auto real_estate = qApp->primaryScreen()->availableSize();
+    if ( real_estate.width() >= 1920 && real_estate.height() >= 1080 )
+        layout_wide();
+    else if ( real_estate.width() >= 1440 && real_estate.height() >= 900 )
+        layout_medium();
+    else
+        layout_compact();
+
+    app::settings::set("ui", "layout", int(LayoutPreset::Auto));
+    ui.action_layout_automatic->setChecked(true);
+}
+
+void GlaxnimateWindow::Private::layout_custom()
+{
+    init_restore_state();
+    app::settings::set("ui", "layout", int(LayoutPreset::Custom));
+    ui.action_layout_custom->setChecked(true);
 }
 
 void GlaxnimateWindow::Private::init_template_menu()
@@ -634,17 +879,19 @@ void GlaxnimateWindow::Private::init_menus()
     // Load keyboard shortcuts
     GlaxnimateApp::instance()->shortcuts()->add_menu(ui.menu_file);
     GlaxnimateApp::instance()->shortcuts()->add_menu(ui.menu_edit);
-    GlaxnimateApp::instance()->shortcuts()->add_menu(ui.menu_document);
     GlaxnimateApp::instance()->shortcuts()->add_menu(ui.menu_tools);
-    GlaxnimateApp::instance()->shortcuts()->add_menu(ui.menu_layers);
-    GlaxnimateApp::instance()->shortcuts()->add_menu(ui.menu_path);
-    GlaxnimateApp::instance()->shortcuts()->add_menu(ui.menu_new_layer);
-    GlaxnimateApp::instance()->shortcuts()->add_menu(ui.menu_views);
-    GlaxnimateApp::instance()->shortcuts()->add_menu(ui.menu_help);
     GlaxnimateApp::instance()->shortcuts()->add_menu(ui.menu_view);
+    GlaxnimateApp::instance()->shortcuts()->add_menu(ui.menu_views);
+    GlaxnimateApp::instance()->shortcuts()->add_menu(ui.menu_document);
     GlaxnimateApp::instance()->shortcuts()->add_menu(ui.menu_render_single_frame);
     GlaxnimateApp::instance()->shortcuts()->add_menu(ui.menu_playback);
-
+    GlaxnimateApp::instance()->shortcuts()->add_menu(ui.menu_layers);
+    GlaxnimateApp::instance()->shortcuts()->add_menu(ui.menu_new_layer);
+    GlaxnimateApp::instance()->shortcuts()->add_menu(ui.menu_object);
+    GlaxnimateApp::instance()->shortcuts()->add_menu(ui.menu_path);
+    GlaxnimateApp::instance()->shortcuts()->add_menu(ui.menu_text);
+    GlaxnimateApp::instance()->shortcuts()->add_menu(ui.menu_plugins);
+    GlaxnimateApp::instance()->shortcuts()->add_menu(ui.menu_help);
 
     // Menu Templates
     init_template_menu();
@@ -817,7 +1064,13 @@ void GlaxnimateWindow::Private::switch_tool(tools::Tool* tool)
     active_tool = tool;
     scene.set_active_tool(tool);
     ui.canvas->set_active_tool(tool);
-    ui.tool_settings_widget->setCurrentWidget(tool->get_settings_widget());
+
+    if ( auto old_wid = ui.tool_settings_widget->currentWidget() )
+        old_wid->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Ignored);
+
+    auto new_wid = tool->get_settings_widget();
+    new_wid->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Preferred);
+    ui.tool_settings_widget->setCurrentWidget(new_wid);
     if ( active_tool->group() == tools::Registry::Draw || active_tool->group() == tools::Registry::Shape )
         widget_current_style->clear_gradients();
 }
@@ -893,7 +1146,18 @@ void GlaxnimateWindow::Private::init_plugins()
                 break;
             }
         }
-        ui.menu_plugins->insertAction(insert, plugin::PluginActionRegistry::instance().make_qaction(action));
+        QAction* qaction = plugin::PluginActionRegistry::instance().make_qaction(action);
+        ui.menu_plugins->insertAction(insert, qaction);
+
+        app::settings::ShortcutGroup* group = GlaxnimateApp::instance()->shortcuts()->find_group(ui.menu_plugins->menuAction()->iconText());
+        if (group)
+            group->actions.push_back(GlaxnimateApp::instance()->shortcuts()->add_action(qaction));
+    });
+
+    connect(&par, &plugin::PluginActionRegistry::action_removed, parent, [this](plugin::ActionService* action) {
+        QString slug = "action_plugin_" + action->plugin()->data().name.toLower() + "_" + action->label.toLower();
+        app::settings::ShortcutAction* act = GlaxnimateApp::instance()->shortcuts()->action(slug);
+        GlaxnimateApp::instance()->shortcuts()->remove_action(act);
     });
 
     connect(
@@ -975,7 +1239,6 @@ void GlaxnimateWindow::Private::insert_emoji()
     import_file(dialog.selected_svg(), {{"forced_size", current_document->size()}});
 }
 
-
 void GlaxnimateWindow::Private::import_from_lottiefiles()
 {
     LottieFilesSearchDialog dialog;
@@ -985,4 +1248,40 @@ void GlaxnimateWindow::Private::import_from_lottiefiles()
     options.format = io::IoRegistry::instance().from_slug("lottie");
     options.filename = dialog.selected_name() + ".json";
     load_remote_document(dialog.selected_url(), options, dialog.result() == LottieFilesSearchDialog::Open);
+}
+
+QVariant GlaxnimateWindow::Private::choose_option(const QString& label, const QVariantMap& options, const QString& title) const
+{
+    QDialog dialog(parent);
+    if ( !title.isEmpty() )
+        dialog.setWindowTitle(title);
+
+    QVBoxLayout* layout = new QVBoxLayout();
+    dialog.setLayout(layout);
+
+    QLabel qlabel;
+    qlabel.setText(label);
+    layout->addWidget(&qlabel);
+
+    QComboBox box;
+    layout->addWidget(&box);
+    int count = 0;
+    for ( auto it = options.begin(); it != options.end(); ++it )
+    {
+        box.insertItem(count++, it.key(), *it);
+    }
+
+    layout->addItem(new QSpacerItem(0, 0, QSizePolicy::Minimum, QSizePolicy::Expanding));
+
+    QDialogButtonBox buttons;
+    buttons.addButton(QDialogButtonBox::Ok);
+    buttons.addButton(QDialogButtonBox::Cancel);
+    connect(&buttons, &QDialogButtonBox::accepted, &dialog, &QDialog::accept);
+    connect(&buttons, &QDialogButtonBox::rejected, &dialog, &QDialog::reject);
+    layout->addWidget(&buttons);
+
+    if ( !dialog.exec() )
+        return {};
+
+    return box.currentData();
 }

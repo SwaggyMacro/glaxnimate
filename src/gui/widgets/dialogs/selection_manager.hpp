@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2019-2023 Mattia Basaglia <dev@dragon.best>
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
 #pragma once
 
 #include <memory>
@@ -14,6 +20,12 @@
 #include "io/mime/mime_serializer.hpp"
 
 class QWidget;
+
+
+namespace glaxnimate::gui::item_models {
+class DocumentNodeModel;
+} // namespace item_models
+
 
 namespace glaxnimate::gui::tools {
 class Tool;
@@ -66,6 +78,8 @@ public:
     virtual void update_selection(const std::vector<model::VisualNode*>& selected, const std::vector<model::VisualNode*>& deselected) = 0;
 
     QUndoGroup& undo_group() { return undo_group_; }
+
+    virtual item_models::DocumentNodeModel* model() const = 0;
 
 protected:
     virtual std::vector<io::mime::MimeSerializer*> supported_mimes() const = 0;

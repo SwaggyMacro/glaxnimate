@@ -1,6 +1,13 @@
+/*
+ * SPDX-FileCopyrightText: 2019-2023 Mattia Basaglia <dev@dragon.best>
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
 #pragma once
 
 #include "io/svg/svg_parser.hpp"
+#include "io/svg/parse_error.hpp"
 #include "io/svg/svg_renderer.hpp"
 #include "io/mime/mime_serializer.hpp"
 

@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2019-2023 Mattia Basaglia <dev@dragon.best>
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
 #ifndef GLAXNIMATEWINDOW_P_H
 #define GLAXNIMATEWINDOW_P_H
 
@@ -99,6 +105,16 @@ public:
         Vertical   = 0x20,
     };
 
+    enum class LayoutPreset
+    {
+        Unknown,
+        Custom,
+        Auto,
+        Wide,
+        Medium,
+        Compact
+    };
+
     Ui::GlaxnimateWindow ui;
 
     std::unique_ptr<model::Document> current_document;
@@ -174,6 +190,7 @@ public:
     void document_reload();
     void preview_lottie(const QString& renderer);
     void preview_svg();
+    void preview_rive();
     void preview(io::ImportExport& exporter, const QVariantMap& options);
     void save_frame_bmp();
     void save_frame_svg();
@@ -206,6 +223,7 @@ public:
     void switch_tool(tools::Tool* tool);
     void switch_tool_action(QAction* action);
     void status_message(const QString& msg, int duration=5000);
+    QVariant choose_option(const QString& label, const QVariantMap& options, const QString& title) const;
     void set_color_def(model::BrushStyle* sty, bool secondary);
     QString get_open_image_file(const QString& title, const QString& dir, QString* out_dir = nullptr);
     void set_brush_reference(model::BrushStyle* sty, bool secondary);
@@ -229,6 +247,13 @@ public:
     void init_tools(tools::Tool* to_activate);
     void init_restore_state();
     void init_template_menu();
+
+    void layout_auto();
+    void layout_wide();
+    void layout_medium();
+    void layout_compact();
+    void layout_custom();
+    void layout_update();
 
     // IPC
     void ipc_connect(const QString& name);

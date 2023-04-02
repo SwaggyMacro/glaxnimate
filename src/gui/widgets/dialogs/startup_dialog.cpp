@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2019-2023 Mattia Basaglia <dev@dragon.best>
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
 #include "startup_dialog.hpp"
 #include "ui_startup_dialog.h"
 
@@ -54,7 +60,10 @@ public:
         doc->main()->width.set(ui.spin_size->x());
         doc->main()->height.set(ui.spin_size->y());
         doc->main()->fps.set(ui.spin_fps->value());
-        doc->main()->animation->last_frame.set(duration_frames());
+        auto last_frame = duration_frames();
+        doc->main()->animation->last_frame.set(last_frame);
+        for ( auto lay : doc->main()->docnode_find_by_type_name<model::Layer>("Layer") )
+            lay->animation->last_frame.set(last_frame);
     }
 };
 

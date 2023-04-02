@@ -17,6 +17,10 @@ markdown_extensions:
     - md_extensions
 extra_css:
     - /style/style.css
+plugins:
+    - mkdocs-simple-hooks:
+        hooks:
+            on_env: "mkdocs_plugin:on_env"
 nav:
     - index.md
     - "Download": download.md
@@ -32,10 +36,14 @@ nav:
             - manual/ui/dialogs.md
             - manual/ui/menus.md
             - manual/ui/settings.md
-        - "Examples":
-            - examples/bouncy_ball.md
+        - "Tutorials":
+            - tutorial/index.md
+            - tutorial/bouncy-ball/index.md
+            - tutorial/loading-spinner/index.md
             - examples/dragon_curve.md
-        - "ChangeLog": changelog.md
+        - "Release Notes":
+            - "0.5.2": release-notes/0.5.2/index.md
+            - "0.5.3": release-notes/0.5.3/index.md
     - "<i class='fa fa-hands-helping'></i> Contributing":
         - "Introduction": contributing/index.md
         - "Scripting":

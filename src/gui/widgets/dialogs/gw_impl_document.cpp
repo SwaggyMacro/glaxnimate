@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2019-2023 Mattia Basaglia <dev@dragon.best>
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
 #include "glaxnimate_window_p.hpp"
 
 #include <QTemporaryFile>
@@ -21,6 +27,8 @@
 #include "io/raster/raster_mime.hpp"
 #include "io/lottie/tgs_format.hpp"
 #include "io/lottie/validation.hpp"
+#include "io/rive/rive_html_format.hpp"
+#include "plugin/io.hpp"
 
 #include "model/visitor.hpp"
 #include "widgets/font/font_loader.hpp"
@@ -75,7 +83,6 @@ void GlaxnimateWindow::Private::setup_document_ptr(std::unique_ptr<model::Docume
 
     ui.timeline_widget->reset_view();
     ui.play_controls->set_range(current_document->main()->animation->first_frame.get(), current_document->main()->animation->last_frame.get());
-
 }
 
 void GlaxnimateWindow::Private::do_setup_document()
@@ -123,13 +130,16 @@ void GlaxnimateWindow::Private::do_setup_document()
 
     // Playback
     ui.play_controls->set_record_enabled(false);
+    ui.play_controls_2->set_record_enabled(false);
     QObject::connect(current_document->main()->animation.get(), &model::AnimationContainer::first_frame_changed, ui.play_controls, &FrameControlsWidget::set_min);
     QObject::connect(current_document->main()->animation.get(), &model::AnimationContainer::last_frame_changed, ui.play_controls, &FrameControlsWidget::set_max);;
     QObject::connect(current_document->main(), &model::MainComposition::fps_changed, ui.play_controls, &FrameControlsWidget::set_fps);
     QObject::connect(ui.play_controls, &FrameControlsWidget::frame_selected, current_document.get(), &model::Document::set_current_time);
     QObject::connect(current_document.get(), &model::Document::current_time_changed, ui.play_controls, &FrameControlsWidget::set_frame);
     QObject::connect(current_document.get(), &model::Document::record_to_keyframe_changed, ui.play_controls, &FrameControlsWidget::set_record_enabled);
+    QObject::connect(current_document.get(), &model::Document::record_to_keyframe_changed, ui.play_controls_2, &FrameControlsWidget::set_record_enabled);
     QObject::connect(ui.play_controls, &FrameControlsWidget::record_toggled, current_document.get(), &model::Document::set_record_to_keyframe);
+    QObject::connect(ui.play_controls_2, &FrameControlsWidget::record_toggled, current_document.get(), &model::Document::set_record_to_keyframe);
 
     widget_recording->setVisible(false);
     QObject::connect(current_document.get(), &model::Document::record_to_keyframe_changed, widget_recording, &QWidget::setVisible);
@@ -304,8 +314,10 @@ bool GlaxnimateWindow::Private::close_document()
         active_tool->close_document_event({ui.canvas, &scene, parent});
 
     comp = nullptr;
-    ui.stroke_style_widget->set_shape(nullptr);
-    ui.fill_style_widget->set_shape(nullptr);
+    ui.stroke_style_widget->set_targets({});
+    ui.stroke_style_widget->set_current(nullptr);
+    ui.fill_style_widget->set_targets({});
+    ui.fill_style_widget->set_current(nullptr);
     document_node_model.clear_document();
     property_model.clear_document();
     scene.clear_document();
@@ -319,6 +331,7 @@ bool GlaxnimateWindow::Private::close_document()
         parent->undo_group().removeStack(stack);
 
     ui.console->clear_contexts();
+    ui.console->clear_output();
     ui.console->set_global("document", QVariant{});
 
     comp_selections.clear();
@@ -346,16 +359,27 @@ bool GlaxnimateWindow::Private::save_document(bool force_dialog, bool export_opt
 
     dialog_export_status->reset(opts.format, opts.filename);
 
-    auto promise = QtConcurrent::run(
-        [opts, current_document=current_document.get()]{
-            QFile file(opts.filename);
-            return opts.format->save(file, opts.filename, current_document, opts.settings);
-        });
+    if ( !qobject_cast<plugin::IoFormat*>(opts.format) )
+    {
+        auto promise = QtConcurrent::run(
+            [opts, current_document=current_document.get()]{
+                QFile file(opts.filename);
+                return opts.format->save(file, opts.filename, current_document, opts.settings);
+            });
 
-    process_events(promise);
+        process_events(promise);
 
-    if ( !promise.result() )
-        return false;
+        if ( !promise.result() )
+            return false;
+    }
+    else
+    {
+        QFile file(opts.filename);
+        bool result = opts.format->save(file, opts.filename, current_document.get(), opts.settings);
+
+        if ( result )
+            return false;
+    }
 
     if ( export_opts )
     {
@@ -502,6 +526,12 @@ void GlaxnimateWindow::Private::preview_lottie(const QString& renderer)
 void GlaxnimateWindow::Private::preview_svg()
 {
     io::svg::SvgHtmlFormat fmt;
+    preview(fmt, {});
+}
+
+void GlaxnimateWindow::Private::preview_rive()
+{
+    io::rive::RiveHtmlFormat fmt;
     preview(fmt, {});
 }
 
@@ -672,13 +702,13 @@ void GlaxnimateWindow::Private::set_color_def(model::BrushStyle* def, bool secon
     QString what;
     if ( secondary )
     {
-        target = ui.stroke_style_widget->shape();
-        what = tr("Fill");
+        target = ui.stroke_style_widget->current();
+        what = tr("Stroke");
     }
     else
     {
-        target = ui.fill_style_widget->shape();
-        what = tr("Stroke");
+        target = ui.fill_style_widget->current();
+        what = tr("Fill");
     }
 
     if ( target )

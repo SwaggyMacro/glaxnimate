@@ -1,5 +1,12 @@
+/*
+ * SPDX-FileCopyrightText: 2019-2023 Mattia Basaglia <dev@dragon.best>
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
 #pragma once
 
+#include <set>
 #include <QPointF>
 #include <QPainterPath>
 #include "math/bezier/solver.hpp"
@@ -179,6 +186,16 @@ public:
 
     Bezier transformed(const QTransform& t) const;
     void transform(const QTransform& t);
+
+    /**
+     * \brief Returns a new bezier with the given points removed
+     */
+    math::bezier::Bezier removed_points(const std::set<int>& indices) const;
+
+    /**
+     * \brief For closed beziers, ensure the last segment is present
+     */
+    void add_close_point();
 
 private:
     /**

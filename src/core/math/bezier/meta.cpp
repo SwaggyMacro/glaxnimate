@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2019-2023 Mattia Basaglia <dev@dragon.best>
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
 #include "meta.hpp"
 
 using namespace glaxnimate;
@@ -48,6 +54,8 @@ void math::bezier::register_meta()
     qRegisterMetaTypeStreamOperators<Bezier>("glaxnimate::math::bezier::Bezier");
     qRegisterMetaTypeStreamOperators<Point>("glaxnimate::math::bezier::Point");
 #endif
+    QMetaType::registerConverter<Point, QPointF>(&Point::position);
+    QMetaType::registerConverter<QPointF, Point>([](const QPointF& p) { return Point{p, p, p}; });
 }
 
 

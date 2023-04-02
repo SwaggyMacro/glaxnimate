@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2019-2023 Mattia Basaglia <dev@dragon.best>
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
 #pragma once
 
 #include <QPixmap>
@@ -37,6 +43,7 @@ public:
     bool from_url(const QUrl& url);
     bool from_file(const QString& file);
     bool from_base64(const QString& data);
+    bool from_raw_data(const QByteArray& data);
 
     QUrl to_url() const;
 
@@ -54,13 +61,20 @@ public:
         return image.toImage();
     }
 
+    /**
+     * \brief If `embedded()` returns `data`, otherwise tries to load the data based on filename
+     */
+    QByteArray image_data() const;
+
+    QSize size() const;
+
 public slots:
     void refresh(bool rebuild_embedded);
 
     void embed(bool embedded);
 
 private:
-    QByteArray build_embedded(const QImage& img);
+    QByteArray build_embedded(const QImage& img) const;
 
 private slots:
     void on_refresh();

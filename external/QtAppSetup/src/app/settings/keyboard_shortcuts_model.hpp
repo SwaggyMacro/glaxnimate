@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2019-2023 Mattia Basaglia <dev@dragon.best>
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
 #pragma once
 
 #include <QAbstractItemModel>
@@ -31,6 +37,10 @@ public:
     QModelIndex parent(const QModelIndex & child) const override;
 
     ShortcutAction* action(const QModelIndex & index) const;
+
+public slots:
+    void begin_change_data();
+    void end_change_data();
 
 private:
     ShortcutSettings* settings;

@@ -1,4 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+SPDX-FileCopyrightText: 2019-2023 Mattia Basaglia <dev@dragon.best>
+
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+
 <ui version="4.0">
  <class>glaxnimate::gui::CompoundTimelineWidget</class>
  <widget class="QWidget" name="glaxnimate::gui::CompoundTimelineWidget">
@@ -207,7 +214,7 @@
   <customwidget>
    <class>glaxnimate::gui::CompositionTabBar</class>
    <extends>QWidget</extends>
-   <header>widgets/composition_tab_bar.hpp</header>
+   <header>widgets/tab_bar/composition_tab_bar.hpp</header>
    <container>1</container>
   </customwidget>
   <customwidget>
