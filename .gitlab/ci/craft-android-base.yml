@@ -26,7 +26,7 @@
     # Get Craft itself ready
     - craftmaster -c -i craft
     # Add the repository with the blueprints for Glaxnimate
-    - craftmaster -c --add-blueprint-repository https://invent.kde.org/jlskuz/craft-blueprints-jlskuz.git
+    - craftmaster -c --add-blueprint-repository https://invent.kde.org/packaging/craft-blueprints-community.git
     # Install all of our dependencies
     - craftmaster -c --install-deps $CI_PROJECT_NAME
     # Build the actual application
