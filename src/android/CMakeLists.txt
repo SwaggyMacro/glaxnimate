@@ -83,25 +83,23 @@ install(TARGETS ${PROJECT_SLUG}_mobile)
     #INSTALL
 #)
 
-
-
 # Download Twemoji
-# get_target_property(ASSETS_PATH ${PROJECT_SLUG}_apk assets)
-# add_custom_command(
-#     OUTPUT ${ASSETS_PATH}/emoji
-#     COMMAND wget "https://github.com/googlefonts/noto-emoji/archive/refs/heads/main.tar.gz" -O /tmp/noto-emoji.tar.gz
-#     COMMAND tar -xaf /tmp/noto-emoji.tar.gz -C /tmp noto-emoji-main/svg noto-emoji-main/png/72 noto-emoji-main/third_party/region-flags
-#     COMMAND mkdir ${ASSETS_PATH}/emoji
-#     COMMAND mv -T /tmp/noto-emoji-main/svg ${ASSETS_PATH}/emoji/svg
-#     COMMAND mv -T /tmp/noto-emoji-main/png/72 ${ASSETS_PATH}/emoji/png
-#     COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/tools/copy_emoji_flags.py /tmp/noto-emoji-main/third_party/region-flags/svg/ ${ASSETS_PATH}/emoji/svg
-#     COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/tools/copy_emoji_flags.py /tmp/noto-emoji-main/third_party/region-flags/png/ ${ASSETS_PATH}/emoji/png
-# )
-# add_custom_target(emoji_images
-#     DEPENDS ${ASSETS_PATH}/emoji
-# )
-# add_dependencies(${PROJECT_SLUG}_apk emoji_images)
-# message(STATUS ${ASSETS_PATH}/emoji)
+add_custom_command(
+    OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/emoji
+    COMMAND rm -r /tmp/noto-emoji-main
+    COMMAND git clone https://github.com/googlefonts/noto-emoji.git /tmp/noto-emoji-main
+    COMMAND mkdir ${CMAKE_CURRENT_BINARY_DIR}/emoji
+    COMMAND mv -T /tmp/noto-emoji-main/svg ${CMAKE_CURRENT_BINARY_DIR}/emoji/svg
+    COMMAND mv -T /tmp/noto-emoji-main/png/72 ${CMAKE_CURRENT_BINARY_DIR}/emoji/png
+    COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/tools/copy_emoji_flags.py /tmp/noto-emoji-main/third_party/region-flags/svg/ ${CMAKE_CURRENT_BINARY_DIR}/emoji/svg
+    COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/tools/copy_emoji_flags.py /tmp/noto-emoji-main/third_party/region-flags/png/ ${CMAKE_CURRENT_BINARY_DIR}/emoji/png
+)
+add_custom_target(emoji_images
+    DEPENDS ${CMAKE_CURRENT_BINARY_DIR}/emoji
+)
+install(DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/emoji DESTINATION ${DATA_INSTALL} PATTERN *@* EXCLUDE)
+add_dependencies(${PROJECT_SLUG}_mobile emoji_images)
+message(STATUS ${DATA_INSTALL}/emoji)
 
 # Lists virtual devices
 add_custom_target(

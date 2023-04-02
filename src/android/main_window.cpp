@@ -1071,7 +1071,7 @@ public:
         if ( !dialog.exec() )
             return;
 
-        QString filename = "assets:/emoji/svg/" + dialog.image_slug_format().slug(dialog.current_slug()) + ".svg";
+        QString filename = gui::GlaxnimateApp::instance()->data_file("emoji/svg/" + dialog.image_slug_format().slug(dialog.current_slug()) + ".svg");
 
         QFileInfo finfo(filename);
         io::Options options;

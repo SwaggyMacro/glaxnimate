@@ -14,16 +14,19 @@ static qreal get_mult()
 {
 #ifndef Q_OS_ANDROID
     return 1;
+}
 #else
     auto sz = QApplication::primaryScreen()->size();
     return qMin(sz.width(), sz.height()) / 240.;
-#endif
+
 }
 
 QString GlaxnimateApp::data_file(const QString &name) const
 {
-    return "assets:/" + name;
+    return "assets:/share/glaxnimate/glaxnimate/" + name;
 }
+
+#endif
 
 qreal GlaxnimateApp::handle_size_multiplier()
 {
