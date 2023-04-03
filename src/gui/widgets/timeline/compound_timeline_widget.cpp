@@ -550,12 +550,13 @@ QByteArray CompoundTimelineWidget::save_state() const
     return d->ui.splitter->saveState();
 }
 
+#ifndef MOBILE_UI
 void CompoundTimelineWidget::set_controller(GlaxnimateWindow* window)
 {
     d->window = window;
     d->menu_property.set_controller(window);
 }
-
+#endif
 
 void CompoundTimelineWidget::copy_keyframe()
 {
