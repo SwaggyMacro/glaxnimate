@@ -2,13 +2,13 @@
 # SPDX-License-Identifier: CC0-1.0
 
 # https://gitlab.com/mattia.basaglia/glaxnimate/-/ci/lint
-default:
-    before_script:
-        - apt-get update -qq
-        - apt-get install -y cmake qtbase5-dev libpython3-dev python3-pip zlib1g-dev qttools5-dev-tools qttools5-dev libpotrace-dev libavformat-dev libswscale-dev libavcodec-dev libavutil-dev libarchive-dev libqt5svg5-dev
+#default:
+#    before_script:
+#        - apt-get update -qq
+#        - apt-get install -y cmake qtbase5-dev libpython3-dev python3-pip zlib1g-dev qttools5-dev-tools qttools5-dev libpotrace-dev libavformat-dev libswscale-dev libavcodec-dev libavutil-dev libarchive-dev libqt5svg5-dev
 
 variables:
-    DEBIAN_FRONTEND: noninteractive
+#    DEBIAN_FRONTEND: noninteractive
     GIT_SUBMODULE_STRATEGY: recursive
 
 include:
