@@ -95,6 +95,7 @@ protected:
     void on_initialize_translations() override;
     bool event(QEvent *event) override;
 
+
 private:
     app::log::ListenerStore* store_logger;
     app::settings::ShortcutSettings* shortcut_settings;
