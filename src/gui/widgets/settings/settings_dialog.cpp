@@ -183,6 +183,10 @@ public:
 class SettingsDialog::Private
 {
 public:
+<<<<<<< HEAD
+=======
+    KColorSchemeManager* color_scheme = nullptr;
+>>>>>>> d1d18d19 (Minor cleanup)
     KPageWidgetItem* ui_page = nullptr;
 
     QComboBox* color_scheme_view = nullptr;
@@ -190,7 +194,7 @@ public:
     app::widgets::NoCloseOnEnter ncoe;
 };
 
-SettingsDialog::SettingsDialog(QWidget *parent)
+SettingsDialog::SettingsDialog(KXmlGuiWindow *parent)
     : KConfigDialog(parent, QStringLiteral("settings"), GlaxnimateSettings::self()),
     d(std::make_unique<Private>())
 {
@@ -256,6 +260,7 @@ void glaxnimate::gui::SettingsDialog::updateSettings()
         d->color_scheme->activateScheme(
             d->color_scheme->model()->index(d->color_scheme_view->currentIndex(), 0)
         );
+        KConfigDialog::updateSettings();
     }
     else
     {
