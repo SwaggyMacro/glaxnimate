@@ -135,8 +135,6 @@ protected:
     }
 };
 
-
-
 class AutoConfigBuilder
 {
 public:
@@ -178,47 +176,17 @@ public:
     }
 };
 
-std::vector<std::pair<QString, QVariant>> avail_icon_themes()
-{
-    std::map<QString, QVariant> found_themes;
-    for ( QDir search : QIcon::themeSearchPaths() )
-    {
-        for ( const auto& avail : search.entryInfoList(QDir::Dirs|QDir::NoDotAndDotDot) )
-        {
-            QDir subdir(avail.filePath());
-            if ( subdir.exists("index.theme") )
-                found_themes[avail.baseName()] = avail.baseName();
-        }
-    }
-
-    std::vector<std::pair<QString, QVariant>> avail_icon_themes;
-    avail_icon_themes.emplace_back(i18nc("Name of the default icon theme", "Glaxnimate Default"), QString());
-    avail_icon_themes.insert(avail_icon_themes.end(), found_themes.begin(), found_themes.end());
-
-    return avail_icon_themes;
-}
-
-QComboBox* combo_from_choices(const std::vector<std::pair<QString, QVariant>>& choices)
-{
-    auto wid = new QComboBox();
-    wid->setProperty("kcfg_property", QByteArray("currentText"));
-    for ( const auto& pair : choices )
-    {
-        wid->addItem(pair.first, pair.second);
-    }
-    return wid;
-}
-
 } // namespace
 
 class SettingsDialog::Private
 {
 public:
     KPageWidgetItem* ui_page = nullptr;
+
     app::widgets::NoCloseOnEnter ncoe;
 };
 
-SettingsDialog::SettingsDialog(QWidget *parent)
+SettingsDialog::SettingsDialog(KXmlGuiWindow *parent)
     : KConfigDialog(parent, QStringLiteral("settings"), GlaxnimateSettings::self()),
     d(std::make_unique<Private>())
 {
@@ -284,6 +252,7 @@ void glaxnimate::gui::SettingsDialog::updateSettings()
         d->color_scheme->activateScheme(
             d->color_scheme->model()->index(d->color_scheme_view->currentIndex(), 0)
         );
+        KConfigDialog::updateSettings();
     }
     else
     {
