@@ -42,18 +42,21 @@ linux:pypi_3.12:
     extends: .pypi_build
     image: python:3.12
 
-
-linux:pypi_deploy_gitlab:
+.pypi_deploy:
     image: python:3.10
     stage: deploy
     needs:
         - linux:pypi_3.10
     dependencies:
         - linux:pypi_3.10
-    script:
+    before_script:
         - python3 --version
         - apt-get install -y cmake
         - mkdir -p build
+
+linux:pypi_deploy_gitlab:
+    extends: .pypi_deploy
+    script:
         - cd build
         - cmake .. -DVERSION_SUFFIX="git.`date +%Y%m%d%H%M%S`.$CI_COMMIT_BRANCH.$CI_COMMIT_SHORT_SHA"
         - make glaxnimate_python_depends_install
@@ -66,26 +69,22 @@ linux:pypi_deploy_gitlab:
     environment:
         name: Gitlab PyPI
 
-linux:pypi_deploy_tag_pypy-org:
-    image: python:3.10
-    stage: deploy
-    needs:
-        - linux:pypi_3.10
-    dependencies:
-        - linux:pypi_3.10
+
+linux:pypi_deploy_pypy-org:
+    extends: .pypi_deploy
+    before_script:
+        - !reference [.pypi_deploy, script]
+        - git clone https://invent.kde.org/sysadmin/ci-utilities.git
+        - git clone https://invent.kde.org/sysadmin/ci-notary-service.git
     script:
-        - python3 --version
-        - apt-get install -y cmake
-        - mkdir -p build
         - cd build
         - if [ -z "$CI_COMMIT_TAG" ] ; then version="$(../deploy/pypi_version_tail.sh)"; else version=""; fi
         - cmake .. -DVERSION_SUFFIX="$version"
         - make glaxnimate_python_depends_install
         - ls bin/python/build/lib
         - make glaxnimate_python_wheel
-        - make glaxnimate_python_upload
+        - python3 -u ci-notary-service/publishonpypi.py --config ci-utilities/signing/publishonpypi.ini --repository pypi dist
     environment:
         name: PyPI
     only:
         - tags
-        - pypi
