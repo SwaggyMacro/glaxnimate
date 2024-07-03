@@ -15,12 +15,12 @@ set(LIB_NAME_GUI "${PROJECT_SLUG}_gui")
 set(LIB_NAME_PYTHON "${PROJECT_SLUG}_python_lib")
 set(LIB_NAME_DESKTOP "${PROJECT_SLUG}_desktop")
 set(DATA_INSTALL "share/${PROJECT_SLUG}/${PROJECT_SLUG}")
-set(PROJECT_ID "org.mattbas.Glaxnimate")
+set(PROJECT_ID "org.kde.glaxnimate")
 
-set(PROJECT_HOMEPAGE_URL "https://glaxnimate.mattbas.org/")
-set(URL_DOCS "https://glaxnimate.mattbas.org/")
-set(URL_ISSUES "https://gitlab.com/mattbas/glaxnimate/-/issues")
-set(URL_DONATE "https://glaxnimate.mattbas.org/donate/")
+set(PROJECT_HOMEPAGE_URL "https://glaxnimate.org/")
+set(URL_DOCS "https://docs.glaxnimate.org/")
+set(URL_ISSUES "https://bugs.kde.org/enter_bug.cgi?product=glaxnimate")
+set(URL_DONATE "https://glaxnimate.org/donate/")
 
 # You can use it to change the url used by `make docs`
 set(DOCS_SITE_URL ${URL_DOCS} CACHE STRING "")
@@ -54,6 +54,7 @@ include(misc)
 # C++
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 
 # Git
 set(VERSION_NAKED ${PROJECT_VERSION})
@@ -103,7 +104,7 @@ endif()
 
 
 # Python
-if ( NOT ANDROID )
+if ( NOT MOBILE_UI )
     set(PYTHON_SCRIPTING_ENABLED ON)
 else()
     set(PYTHON_SCRIPTING_ENABLED OFF)
@@ -122,9 +123,14 @@ else()
 endif()
 
 # QT_MAJOR_VERSION is the common name in KDE apps and infrastructure.
+# BUILD_WITH_QT6 is another thing on KDE infrastructure.
 # However some third-party submodules use QT_VERSION_MAJOR so we need to set that too.
 if (NOT DEFINED QT_MAJOR_VERSION)
-    set(QT_MAJOR_VERSION 5)
+    if(BUILD_WITH_QT6)
+        set(QT_MAJOR_VERSION 6)
+    else()
+        set(QT_MAJOR_VERSION 5)
+    endif()
 endif()
 set(QT_VERSION_MAJOR ${QT_MAJOR_VERSION})
 
@@ -139,6 +145,9 @@ set(CMAKE_MODULE_PATH ${ECM_MODULE_PATH} ${CMAKE_MODULE_PATH})
 include(KDEInstallDirs)
 include(KDECMakeSettings)
 include(KDECompilerSettings)
+if (QT_MAJOR_VERSION STREQUAL "6")
+    include(ECMAddAndroidApk)
+endif()
 
 # TODO: The following definitons should be enabled
 remove_definitions(
@@ -152,6 +161,8 @@ endif()
 if (KF_MAJOR STREQUAL "6")
   set(KF_DEP_VERSION "5.240.0")
 endif()
+
+find_package(KF6BreezeIcons ${KF_DEP_VERSION} QUIET)
 
 find_package(KF${KF_MAJOR} ${KF_DEP_VERSION}
     REQUIRED COMPONENTS
@@ -249,7 +260,7 @@ add_custom_target(
 if (ANDROID)
     configure_file(${CMAKE_CURRENT_SOURCE_DIR}/src/android/android/version.gradle.in ${CMAKE_BINARY_DIR}/version.gradle)
 endif()
-install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/deploy/org.mattbas.Glaxnimate.metainfo.xml DESTINATION share/metainfo)
+install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/deploy/org.kde.glaxnimate.metainfo.xml DESTINATION share/metainfo)
 
 ki18n_install(po)
 file(CREATE_LINK ${CMAKE_CURRENT_BINARY_DIR}/locale ${CMAKE_CURRENT_BINARY_DIR}/share/locale SYMBOLIC)
@@ -266,11 +277,7 @@ set(CPACK_DEBIAN_PACKAGE_SECTION "graphics")
 set(CPACK_DEBIAN_PACKAGE_HOMEPAGE ${PROJECT_HOMEPAGE_URL})
 
 set(CPACK_BUNDLE_NAME ${PROJECT_NAME})
-configure_file(
-    "${CMAKE_CURRENT_SOURCE_DIR}/deploy/bundle.xml.plist"
-    "${CMAKE_CURRENT_BINARY_DIR}/bundle.xml.plist"
-)
-set(CPACK_BUNDLE_PLIST "${CMAKE_CURRENT_BINARY_DIR}/bundle.xml.plist")
+
 set(CPACK_BUNDLE_ICON "${CMAKE_CURRENT_BINARY_DIR}/glaxnimate.icns")
 
 include(CPack)

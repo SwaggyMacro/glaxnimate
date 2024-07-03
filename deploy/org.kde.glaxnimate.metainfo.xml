@@ -1,0 +1,409 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- https://www.freedesktop.org/software/appstream/docs/chap-Metadata.html#spec-component-filespec -->
+<component type="desktop">
+  <id>org.kde.glaxnimate</id>
+  <replaces>
+    <id>org.mattbas.Glaxnimate</id>
+  </replaces>
+  <metadata_license>CC-BY-SA-4.0</metadata_license>
+  <project_license>GPL-3.0+</project_license>
+  <name>Glaxnimate</name>
+  <name xml:lang="ca">Glaxnimate</name>
+  <name xml:lang="ca-valencia">Glaxnimate</name>
+  <name xml:lang="cs">Glaxnimate</name>
+  <name xml:lang="en-GB">Glaxnimate</name>
+  <name xml:lang="eo">Glaxnimate</name>
+  <name xml:lang="es">Glaxnimate</name>
+  <name xml:lang="fr">Glaxnimate</name>
+  <name xml:lang="it">Glaxnimate</name>
+  <name xml:lang="nl">Glaxnimate</name>
+  <name xml:lang="pl">Glaxnimate</name>
+  <name xml:lang="sk">Glaxnimate</name>
+  <name xml:lang="sl">Glaxnimate</name>
+  <name xml:lang="sv">Glaxnimate</name>
+  <name xml:lang="tr">Glaxnimate</name>
+  <name xml:lang="uk">Glaxnimate</name>
+  <name xml:lang="x-test">xxGlaxnimatexx</name>
+  <name xml:lang="zh-TW">Glaxnimate</name>
+  <summary>Vector Animation Editor</summary>
+  <summary xml:lang="ca">Editor d'animació vectorial</summary>
+  <summary xml:lang="ca-valencia">Editor d'animació vectorial</summary>
+  <summary xml:lang="en-GB">Vector Animation Editor</summary>
+  <summary xml:lang="eo">Verktor-Animacia Redaktilo</summary>
+  <summary xml:lang="es">Editor de animación vectorial</summary>
+  <summary xml:lang="fr">Éditeur d'animations vectorielles</summary>
+  <summary xml:lang="it">Editor di animazioni vettoriali</summary>
+  <summary xml:lang="nl">Bewerker voor vectoranimatie</summary>
+  <summary xml:lang="pl">Edytor do animacji wektorowych</summary>
+  <summary xml:lang="sl">Urejevalnik vektorskih animacij</summary>
+  <summary xml:lang="sv">Vektoranimeringseditor</summary>
+  <summary xml:lang="tr">Vektör Canlandırma Düzenleyicisi</summary>
+  <summary xml:lang="uk">Редактор векторної анімації</summary>
+  <summary xml:lang="x-test">xxVector Animation Editorxx</summary>
+  <summary xml:lang="zh-TW">向量動畫編輯器</summary>
+  <description>
+    <p>Glaxnimate is an open-source vector animation and motion design desktop application.</p>
+    <p xml:lang="ca">El Glaxnimate és una aplicació d'escriptori d'animació vectorial i disseny de moviment de codi font obert.</p>
+    <p xml:lang="ca-valencia">Glaxnimate és una aplicació d'escriptori d'animació vectorial i disseny de moviment de codi font obert.</p>
+    <p xml:lang="en-GB">Glaxnimate is an open-source vector animation and motion design desktop application.</p>
+    <p xml:lang="eo">Glaxnimate estas malfermfonta labortabla aplikaĵo por vektora animacio kaj movdezajno.</p>
+    <p xml:lang="es">Glaxnimate es una aplicación de escritorio de código abierto para animación vectorial y diseño de movimientos.</p>
+    <p xml:lang="fr">Glaxnimate est une application de bureau « Open source » pour des animations vectorielles et du « motion design ».</p>
+    <p xml:lang="it">Glaxnimate è un'applicazione desktop open source per l'animazione vettoriale e il motion design.</p>
+    <p xml:lang="nl">Glaxnimate is een open-source bureaubladtoepassing voor vectoranimatie en ontwerpen van beweging.</p>
+    <p xml:lang="pl">Glaxnimate jest programem o otwartym kodzie do animacji wektorowych i projektowania ruchu.</p>
+    <p xml:lang="sl">Glaxnimate je odprto-kodni namizni program za vektorsko animacijo in oblikovanje gibanja.</p>
+    <p xml:lang="sv">Glaxnimate är skrivbordsprogram för vektoranimering och rörelsekonstruktion med öppen källkod.</p>
+    <p xml:lang="tr">Glaxnimate bir açık kaynaklı vektör canlandırma ve hareket tasarımı uygulamasıdır.</p>
+    <p xml:lang="uk">Glaxnimate — програма з відкритим кодом для роботи з векторною анімацією та моушн-дизайном.</p>
+    <p xml:lang="x-test">xxGlaxnimate is an open-source vector animation and motion design desktop application.xx</p>
+    <p xml:lang="zh-TW">Glaxnimate 是一個開源的向量動畫與動態設計應用程式。</p>
+    <p>Features:</p>
+    <p xml:lang="ca">Característiques:</p>
+    <p xml:lang="ca-valencia">Característiques:</p>
+    <p xml:lang="cs">Vlastnosti:</p>
+    <p xml:lang="en-GB">Features:</p>
+    <p xml:lang="eo">Trajtoj:</p>
+    <p xml:lang="es">Funciones:</p>
+    <p xml:lang="fr">Fonctionnalités :</p>
+    <p xml:lang="it">Funzionalità:</p>
+    <p xml:lang="nl">Mogelijkheden:</p>
+    <p xml:lang="pl">Możliwości:</p>
+    <p xml:lang="sk">Funkcie:</p>
+    <p xml:lang="sl">Funkcionalnosti:</p>
+    <p xml:lang="sv">Funktioner:</p>
+    <p xml:lang="tr">Özellikler:</p>
+    <p xml:lang="uk">Можливості:</p>
+    <p xml:lang="x-test">xxFeatures:xx</p>
+    <p xml:lang="zh-TW">功能：</p>
+    <ul>
+      <li>Tweening</li>
+      <li xml:lang="ca">Interpolació («tweening»)</li>
+      <li xml:lang="ca-valencia">Interpolació («tweening»)</li>
+      <li xml:lang="en-GB">Tweening</li>
+      <li xml:lang="eo">Tweening</li>
+      <li xml:lang="es">Interpolación de movimiento</li>
+      <li xml:lang="fr">Tweening</li>
+      <li xml:lang="it">Interpolazione</li>
+      <li xml:lang="nl">Tweening</li>
+      <li xml:lang="pl">Klatki pośrednie</li>
+      <li xml:lang="sl">Risanje vmesnih faz animacije</li>
+      <li xml:lang="sv">Interpolering</li>
+      <li xml:lang="tr">Ara Doldurma</li>
+      <li xml:lang="uk">Проміжні кадри</li>
+      <li xml:lang="x-test">xxTweeningxx</li>
+      <li xml:lang="zh-TW">補格</li>
+      <li>Precompositions</li>
+      <li xml:lang="ca">Precomposicions</li>
+      <li xml:lang="ca-valencia">Precomposicions</li>
+      <li xml:lang="en-GB">Precompositions</li>
+      <li xml:lang="eo">Antaŭkunmetaĵoj</li>
+      <li xml:lang="es">Precomposiciones</li>
+      <li xml:lang="fr">Précompositions</li>
+      <li xml:lang="it">Precomposizioni</li>
+      <li xml:lang="nl">Composities vooraf</li>
+      <li xml:lang="pl">Zestawy złożeń</li>
+      <li xml:lang="sl">Vnaprejšnje sestave</li>
+      <li xml:lang="sv">Förkompositioner</li>
+      <li xml:lang="tr">Ön Kompozisyonlar</li>
+      <li xml:lang="uk">Попереднє компонування</li>
+      <li xml:lang="x-test">xxPrecompositionsxx</li>
+      <li>Time Stretching</li>
+      <li xml:lang="ca">Estirament del temps</li>
+      <li xml:lang="ca-valencia">Estirament del temps</li>
+      <li xml:lang="en-GB">Time Stretching</li>
+      <li xml:lang="eo">Tempostreĉado</li>
+      <li xml:lang="es">Estiramiento del tiempo</li>
+      <li xml:lang="fr">Étirement temporel</li>
+      <li xml:lang="it">Dilatazione del tempo</li>
+      <li xml:lang="nl">Uitrekken van tijd</li>
+      <li xml:lang="pl">Rozciąganie czasu</li>
+      <li xml:lang="sl">Razteg časa</li>
+      <li xml:lang="sv">Tidsutsträckning</li>
+      <li xml:lang="tr">Zaman Germe</li>
+      <li xml:lang="uk">Розтягування за часом</li>
+      <li xml:lang="x-test">xxTime Stretchingxx</li>
+      <li>Motion Along Path</li>
+      <li xml:lang="ca">Moviment a través d'un camí</li>
+      <li xml:lang="ca-valencia">Moviment a través d'un camí</li>
+      <li xml:lang="en-GB">Motion Along Path</li>
+      <li xml:lang="eo">Moviĝo Laŭ Vojo</li>
+      <li xml:lang="es">Movimiento a lo largo de una trayectoria</li>
+      <li xml:lang="fr">Animation le long du tracé</li>
+      <li xml:lang="it">Movimento lungo un percorso</li>
+      <li xml:lang="nl">Beweging langs pad</li>
+      <li xml:lang="pl">Ruch wzdłuż ścieżki</li>
+      <li xml:lang="sl">Gibanje vzdolž poti</li>
+      <li xml:lang="sv">Rörelse längs kontur</li>
+      <li xml:lang="tr">Yol Üzerinde Hareket</li>
+      <li xml:lang="uk">Рух уздовж контуру</li>
+      <li xml:lang="x-test">xxMotion Along Pathxx</li>
+      <li xml:lang="zh-TW">在路徑上移動</li>
+      <li>Shape Modifiers</li>
+      <li xml:lang="ca">Modificadors de formes</li>
+      <li xml:lang="ca-valencia">Modificadors de formes</li>
+      <li xml:lang="en-GB">Shape Modifiers</li>
+      <li xml:lang="eo">Formmodifiloj</li>
+      <li xml:lang="es">Modificadores de forma</li>
+      <li xml:lang="fr">Modificateurs de profils</li>
+      <li xml:lang="it">Modificatori di forma</li>
+      <li xml:lang="nl">Wijzigen van vorm</li>
+      <li xml:lang="pl">Zmiana kształtu</li>
+      <li xml:lang="sl">Spremenilniki likov</li>
+      <li xml:lang="sv">Formmodifierare</li>
+      <li xml:lang="tr">Şekil Niteleyicileri</li>
+      <li xml:lang="uk">Модифікатори форм</li>
+      <li xml:lang="x-test">xxShape Modifiersxx</li>
+      <li>Text Support</li>
+      <li xml:lang="ca">Admet text</li>
+      <li xml:lang="ca-valencia">Admet text</li>
+      <li xml:lang="en-GB">Text Support</li>
+      <li xml:lang="eo">Teksta Subteno</li>
+      <li xml:lang="es">Soporte de texto</li>
+      <li xml:lang="fr">Prise en charge du texte</li>
+      <li xml:lang="it">Supporto del testo</li>
+      <li xml:lang="nl">Ondersteuning van tekst</li>
+      <li xml:lang="pl">Obsługa tekstu</li>
+      <li xml:lang="sl">Podpora za besedilo</li>
+      <li xml:lang="sv">Textstöd</li>
+      <li xml:lang="tr">Metin Desteği</li>
+      <li xml:lang="uk">Підтримка тексту</li>
+      <li xml:lang="x-test">xxText Supportxx</li>
+      <li xml:lang="zh-TW">文字支援</li>
+      <li>Animated Gradients</li>
+      <li xml:lang="ca">Degradats animats</li>
+      <li xml:lang="ca-valencia">Degradats animats</li>
+      <li xml:lang="en-GB">Animated Gradients</li>
+      <li xml:lang="eo">Viglaj Kolortransiroj</li>
+      <li xml:lang="es">Gradientes animados</li>
+      <li xml:lang="fr">Dégradés animés</li>
+      <li xml:lang="it">Sfumature animate</li>
+      <li xml:lang="nl">Geanimeerd kleurverloop</li>
+      <li xml:lang="pl">Animowane gradienty</li>
+      <li xml:lang="sl">Animirani prelivi</li>
+      <li xml:lang="sv">Animerade gradienter</li>
+      <li xml:lang="tr">Hareketli Gradyanlar</li>
+      <li xml:lang="uk">Анімовані градієнти</li>
+      <li xml:lang="x-test">xxAnimated Gradientsxx</li>
+      <li xml:lang="zh-TW">漸變動畫</li>
+      <li>Raster to Vector</li>
+      <li xml:lang="ca">Rasterització a vector</li>
+      <li xml:lang="ca-valencia">Rasterització a vector</li>
+      <li xml:lang="en-GB">Raster to Vector</li>
+      <li xml:lang="eo">Rastrumo al Vektoro</li>
+      <li xml:lang="es">Mapa de bits a vector</li>
+      <li xml:lang="fr">Raster vers Vectoriel</li>
+      <li xml:lang="it">Da raster a vettoriale</li>
+      <li xml:lang="nl">Raster naar vector</li>
+      <li xml:lang="pl">Raster na wektor</li>
+      <li xml:lang="sl">Pretvorbo rastrske grafike v vektorske poti</li>
+      <li xml:lang="sv">Rastrering till vektor</li>
+      <li xml:lang="tr">Rasterden Vektöre</li>
+      <li xml:lang="uk">Перетворення з растрового на векторний формат</li>
+      <li xml:lang="x-test">xxRaster to Vectorxx</li>
+      <li>Scripting Support</li>
+      <li xml:lang="ca">Permet la creació de scripts</li>
+      <li xml:lang="ca-valencia">Permet la creació de scripts</li>
+      <li xml:lang="cs">Podpora pro skripty</li>
+      <li xml:lang="en-GB">Scripting Support</li>
+      <li xml:lang="eo">Skripta Subteno</li>
+      <li xml:lang="es">Soporte de secuencia de órdenes</li>
+      <li xml:lang="fr">Prise en charge du langage de script</li>
+      <li xml:lang="it">Supporto per script</li>
+      <li xml:lang="nl">Scripting-ondersteuning</li>
+      <li xml:lang="pl">Obsługa skryptów</li>
+      <li xml:lang="sk">Podpora skriptovania</li>
+      <li xml:lang="sl">Podpora za skriptanje</li>
+      <li xml:lang="sv">Skriptstöd</li>
+      <li xml:lang="tr">Betik Yazımı Desteği</li>
+      <li xml:lang="uk">Підтримка запису скриптів</li>
+      <li xml:lang="x-test">xxScripting Supportxx</li>
+      <li xml:lang="zh-TW">文稿支援</li>
+    </ul>
+    <p>Supported file formats:</p>
+    <p xml:lang="ca">Formats de fitxer admesos:</p>
+    <p xml:lang="ca-valencia">Formats de fitxer admesos:</p>
+    <p xml:lang="cs">Podporované formáty souboru:</p>
+    <p xml:lang="en-GB">Supported file formats:</p>
+    <p xml:lang="eo">Subtenataj dosierformatoj:</p>
+    <p xml:lang="es">Formatos de archivo compatibles:</p>
+    <p xml:lang="fr">Formats de fichier pris en charge :</p>
+    <p xml:lang="it">Formati di file supportati:</p>
+    <p xml:lang="nl">Ondersteunde bestandsformaten:</p>
+    <p xml:lang="pl">Obsługiwane rodzaje plików:</p>
+    <p xml:lang="sl">Podprte vrste datotek:</p>
+    <p xml:lang="sv">Filformat som stöds:</p>
+    <p xml:lang="tr">Desteklenen dosya biçimleri:</p>
+    <p xml:lang="uk">Підтримувані формати файлів:</p>
+    <p xml:lang="x-test">xxSupported file formats:xx</p>
+    <p xml:lang="zh-TW">支援的檔案格式：</p>
+    <ul>
+      <li>Lottie</li>
+      <li xml:lang="ca">Lottie</li>
+      <li xml:lang="ca-valencia">Lottie</li>
+      <li xml:lang="cs">Lottie</li>
+      <li xml:lang="en-GB">Lottie</li>
+      <li xml:lang="eo">Lottie</li>
+      <li xml:lang="es">Lottie</li>
+      <li xml:lang="fr">Lottie</li>
+      <li xml:lang="it">Lottie</li>
+      <li xml:lang="nl">Lottie</li>
+      <li xml:lang="pl">Lottie</li>
+      <li xml:lang="sk">Lottie</li>
+      <li xml:lang="sl">Lottie</li>
+      <li xml:lang="sv">Lottie</li>
+      <li xml:lang="tr">Lottie</li>
+      <li xml:lang="uk">Lottie</li>
+      <li xml:lang="x-test">xxLottiexx</li>
+      <li xml:lang="zh-TW">Lottie</li>
+      <li>Animated SVG</li>
+      <li xml:lang="ca">SVG animat</li>
+      <li xml:lang="ca-valencia">SVG animat</li>
+      <li xml:lang="cs">Animovaný SVG</li>
+      <li xml:lang="en-GB">Animated SVG</li>
+      <li xml:lang="eo">Animaciita SVG</li>
+      <li xml:lang="es">SVG animado</li>
+      <li xml:lang="fr">SVG animé</li>
+      <li xml:lang="it">SVG animata</li>
+      <li xml:lang="nl">Geanimeerde SVG</li>
+      <li xml:lang="pl">Animowany SVG</li>
+      <li xml:lang="sl">Animirani SVG</li>
+      <li xml:lang="sv">Animerad SVG</li>
+      <li xml:lang="tr">Hareketli SVG</li>
+      <li xml:lang="uk">Анімовані SVG</li>
+      <li xml:lang="x-test">xxAnimated SVGxx</li>
+      <li xml:lang="zh-TW">動態 SVG</li>
+      <li>Animated WebP</li>
+      <li xml:lang="ca">WebP animat</li>
+      <li xml:lang="ca-valencia">WebP animat</li>
+      <li xml:lang="cs">Animovaný WebP</li>
+      <li xml:lang="en-GB">Animated WebP</li>
+      <li xml:lang="eo">Animaciita WebP</li>
+      <li xml:lang="es">WebP animado</li>
+      <li xml:lang="fr">WebP animé</li>
+      <li xml:lang="it">WebP animata</li>
+      <li xml:lang="nl">Geanimeerde WebP</li>
+      <li xml:lang="pl">Animowane WebP</li>
+      <li xml:lang="sl">Animirani WebP</li>
+      <li xml:lang="sv">Animerad WebP</li>
+      <li xml:lang="tr">Hareketli WebP</li>
+      <li xml:lang="uk">Анімований WebP</li>
+      <li xml:lang="x-test">xxAnimated WebPxx</li>
+      <li xml:lang="zh-TW">動態 WebP</li>
+      <li>Animated Vector Drawables</li>
+      <li xml:lang="ca">Dibuixable vectorial animat</li>
+      <li xml:lang="ca-valencia">Dibuixable vectorial animat</li>
+      <li xml:lang="en-GB">Animated Vector Drawables</li>
+      <li xml:lang="eo">Animaciitaj Vektor-Desegneblaĵoj</li>
+      <li xml:lang="es">Vectores animados</li>
+      <li xml:lang="fr">Objets graphiques vectoriels animés</li>
+      <li xml:lang="it">Disegni vettoriali animati</li>
+      <li xml:lang="nl">Geanimeerde tekenbare vectoren</li>
+      <li xml:lang="pl">Animowane rzeczy wektorowe</li>
+      <li xml:lang="sl">Animirane vektorske podobe</li>
+      <li xml:lang="sv">Animerade vektorteckningar</li>
+      <li xml:lang="tr">Hareketli Vektör Çizilebilirleri</li>
+      <li xml:lang="uk">Креслення векторної анімації</li>
+      <li xml:lang="x-test">xxAnimated Vector Drawablesxx</li>
+      <li>RIVE</li>
+      <li xml:lang="ca">RIVE</li>
+      <li xml:lang="ca-valencia">RIVE</li>
+      <li xml:lang="cs">RIVE</li>
+      <li xml:lang="en-GB">RIVE</li>
+      <li xml:lang="eo">RIVE</li>
+      <li xml:lang="es">RIVE</li>
+      <li xml:lang="fr">RIVE</li>
+      <li xml:lang="it">RIVE</li>
+      <li xml:lang="nl">RIVE</li>
+      <li xml:lang="pl">RIVE</li>
+      <li xml:lang="sk">RIVE</li>
+      <li xml:lang="sl">RIVE</li>
+      <li xml:lang="sv">RIVE</li>
+      <li xml:lang="tr">RIVE</li>
+      <li xml:lang="uk">RIVE</li>
+      <li xml:lang="x-test">xxRIVExx</li>
+      <li>Video Export</li>
+      <li xml:lang="ca">Exportació a vídeo</li>
+      <li xml:lang="ca-valencia">Exporteu cap a vídeo</li>
+      <li xml:lang="en-GB">Video Export</li>
+      <li xml:lang="eo">Video-Eksporto</li>
+      <li xml:lang="es">Exportación a vídeo</li>
+      <li xml:lang="fr">Exportation de vidéo</li>
+      <li xml:lang="it">Esportazione video</li>
+      <li xml:lang="nl">Video exporteren</li>
+      <li xml:lang="pl">Eksportowanie nagrania</li>
+      <li xml:lang="sl">Izvoz videoposnetkov</li>
+      <li xml:lang="sv">Videoexport</li>
+      <li xml:lang="tr">Video Dışa Aktarım</li>
+      <li xml:lang="uk">Експорт відео</li>
+      <li xml:lang="x-test">xxVideo Exportxx</li>
+      <li xml:lang="zh-TW">影片匯出</li>
+      <li>Spritesheet Export</li>
+      <li xml:lang="ca">Exportació a Spritesheet</li>
+      <li xml:lang="ca-valencia">Exporteu cap a Spritesheet</li>
+      <li xml:lang="en-GB">Spritesheet Export</li>
+      <li xml:lang="eo">Spritaĵfolio-Eksporto</li>
+      <li xml:lang="es">Exportación a Spritesheet</li>
+      <li xml:lang="fr">Exportation de Spritesheet</li>
+      <li xml:lang="it">Esporta foglio di sprite</li>
+      <li xml:lang="nl">Exporteren van spritesheet</li>
+      <li xml:lang="pl">Eksportowanie arkuszy duszków</li>
+      <li xml:lang="sl">Izvozi predlogo likov</li>
+      <li xml:lang="sv">Spritesheet-export</li>
+      <li xml:lang="tr">Grafik Sayfası Dışa Aktarım</li>
+      <li xml:lang="uk">Експорт таблиці спрайтів</li>
+      <li xml:lang="x-test">xxSpritesheet Exportxx</li>
+    </ul>
+  </description>
+  <categories>
+    <category>Graphics</category>
+  </categories>
+  <url type="homepage">https://glaxnimate.org/</url>
+  <url type="bugtracker">https://bugs.kde.org/enter_bug.cgi?product=glaxnimate</url>
+  <url type="help">https://docs.glaxnimate.org/</url>
+  <url type="donation">https://www.kde.org/community/donations/?app=glaxnimate&amp;source=appdata</url>
+  <!-- url type=contribute is not recognized but it should be valid o_O -->
+  <!--     <url type="contribute">https://glaxnimate.org/contributing/</url> -->
+  <screenshots>
+    <screenshot type="default">
+      <caption>Glaxnimate main window</caption>
+      <caption xml:lang="ca">Finestra principal del Glaxnimate</caption>
+      <caption xml:lang="ca-valencia">Finestra principal de Glaxnimate</caption>
+      <caption xml:lang="en-GB">Glaxnimate main window</caption>
+      <caption xml:lang="eo">Ĉeffenestro de Glaxnimate</caption>
+      <caption xml:lang="es">Ventana principal de Glaxnimate</caption>
+      <caption xml:lang="fr">Fenêtre principale de Glaxnimate</caption>
+      <caption xml:lang="it">Finestra principale di Glaxnimate</caption>
+      <caption xml:lang="nl">Hoofdvenster van Glaxnimate</caption>
+      <caption xml:lang="pl">Główne okno Glaxnimate</caption>
+      <caption xml:lang="sl">Glavno okno programa Glaxnimate</caption>
+      <caption xml:lang="sv">Glaxnimate huvudfönster</caption>
+      <caption xml:lang="tr">Glaxnimate ana penceresi</caption>
+      <caption xml:lang="uk">Головне вікно Glaxnimate</caption>
+      <caption xml:lang="x-test">xxGlaxnimate main windowxx</caption>
+      <caption xml:lang="zh-TW">Glaxnimate 主視窗</caption>
+      <image>https://cdn.kde.org/screenshots/glaxnimate/glaxnimate.png</image>
+    </screenshot>
+  </screenshots>
+  <provides>
+    <binary>glaxnimate</binary>
+    <mediatype>image/svg+xml</mediatype>
+    <mediatype>application/vnd.glaxnimate.rawr+json</mediatype>
+  </provides>
+  <launchable type="desktop-id">org.kde.glaxnimate.desktop</launchable>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.5.4" date="2023-09-09">
+      <description>
+        <p>Highlight of this release are the ability to animate objects along a path and several new import/export options like export as an image sequence and support for Rive animations. Additionally the display on smaller screens has been improved and several bugs got fixed.</p>
+      </description>
+      <url>https://glaxnimate.org/news/releases/0.5.4/</url>
+    </release>
+    <release version="0.5.3" date="2023-03-08">
+      <url>https://glaxnimate.org/news/releases/0.5.3/</url>
+    </release>
+    <release version="0.5.2" date="2023-02-14">
+      <url>https://glaxnimate.org/news/releases/0.5.2/</url>
+    </release>
+  </releases>
+</component>

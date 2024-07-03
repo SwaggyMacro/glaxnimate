@@ -1,12 +1,12 @@
 // SPDX-FileCopyrightText: 2021 Mattia Basaglia <dev@dragon.best>
 // SPDX-License-Identifier: GPL-3.0-or-later
-package org.mattbas.glaxnimate;
+package org.kde.glaxnimate;
 
 import android.app.Notification;
 import android.content.Intent;
 import android.os.Bundle;
 
-import org.qtproject.qt5.android.bindings.QtActivity;
+import org.qtproject.qt.android.bindings.QtActivity;
 
 
 public class GlaxnimateActivity extends QtActivity

@@ -3,32 +3,31 @@
     SPDX-FileCopyrightText: 2021 Mattia Basaglia <dev@dragon.best>
     SPDX-License-Identifier: BSD-2-Clause
 -->
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.mattbas.Glaxnimate" android:versionName="${versionName}" android:versionCode="${versionCode}" android:installLocation="auto">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.kde.Glaxnimate" android:versionName="${versionName}" android:versionCode="${versionCode}" android:installLocation="auto">
     <supports-screens android:largeScreens="true" android:normalScreens="true" android:anyDensity="true" android:smallScreens="true"/>
 
     <application
             android:hardwareAccelerated="true"
-            android:name="org.qtproject.qt5.android.bindings.QtApplication"
+            android:name="org.qtproject.qt.android.bindings.QtApplication"
             android:label="${applicationLabel}"
             android:icon="@drawable/icon"
             android:extractNativeLibs="true">
         <activity
                 android:configChanges="orientation|uiMode|screenLayout|screenSize|smallestScreenSize|layoutDirection|locale|fontScale|keyboard|keyboardHidden|navigation|mcc|mnc|density"
-                android:name="org.mattbas.glaxnimate.GlaxnimateActivity"
+                android:name="org.kde.glaxnimate.GlaxnimateActivity"
                 android:label="${applicationLabel}"
                 android:screenOrientation="unspecified"
                 android:windowSoftInputMode="adjustResize"
                 android:theme="@style/splashScreenTheme"
                 android:launchMode="singleInstance"
                 android:exported="true">
-            <!-- org.qtproject.qt5.android.bindings.QtActivity -->
-            <!-- org.mattbas.glaxnimate.GlaxnimateActivity -->
+            <!-- org.qtproject.qt.android.bindings.QtActivity -->
+            <!-- org.kde.glaxnimate.GlaxnimateActivity -->
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
             <meta-data android:name="android.app.lib_name" android:value="glaxnimate_mobile"/>
-            <meta-data android:name="android.app.qt_sources_resource_id" android:resource="@array/qt_sources"/>
             <meta-data android:name="android.app.repository" android:value="default"/>
             <meta-data android:name="android.app.qt_libs_resource_id" android:resource="@array/qt_libs"/>
             <meta-data android:name="android.app.bundled_libs_resource_id" android:resource="@array/bundled_libs"/>
@@ -42,8 +41,6 @@
             <meta-data android:name="android.app.load_local_jars" android:value="-- %%INSERT_LOCAL_JARS%% --"/>
             <meta-data android:name="android.app.static_init_classes" android:value="-- %%INSERT_INIT_CLASSES%% --"/>
             <!--  Messages maps -->
-            <meta-data android:value="@string/ministro_not_found_msg" android:name="android.app.ministro_not_found_msg"/>
-            <meta-data android:value="@string/ministro_needed_msg" android:name="android.app.ministro_needed_msg"/>
             <meta-data android:value="@string/fatal_error_msg" android:name="android.app.fatal_error_msg"/>
             <meta-data android:value="@string/unsupported_android_version" android:name="android.app.unsupported_android_version"/>
             <!-- Background running -->

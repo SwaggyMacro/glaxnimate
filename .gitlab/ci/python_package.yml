@@ -1,96 +1,64 @@
-.pypi_build:
+python_build_wheel:
     stage: build
-    script:
+    image: invent-registry.kde.org/sysadmin/ci-images/suse-qt67:latest
+    tags:
+        - Linux
+    variables:
+        KDECI_CC_CACHE: /mnt/caches/suse-qt6.7/
+        KDECI_CACHE_PATH: /mnt/artifacts/suse-qt6.7/
+        KDECI_GITLAB_SERVER: https://invent.kde.org/
+        KDECI_PACKAGE_PROJECT: teams/ci-artifacts/suse-qt6.7
+    before_script:
         - python3 --version
-        - mkdir build
-        - cd build
-        - cmake ..
+        - git clone https://invent.kde.org/sysadmin/ci-utilities.git --depth=1
+        - git clone https://invent.kde.org/sysadmin/ci-notary-service.git
+        - git clone https://invent.kde.org/sysadmin/repo-metadata.git ci-utilities/repo-metadata/ --depth=1
+        - git config --global --add safe.directory $CI_PROJECT_DIR
+        - python3 -u ci-utilities/run-ci-build.py --project $CI_PROJECT_NAME --branch $CI_COMMIT_REF_NAME --platform Linux/Qt6/Shared --only-setup-environment
+    script:
+        - cd _build
+        - python3 -m venv .venv
+        - source .venv/bin/activate
+        #- PYTHONPATH=${CMAKE_BINARY_DIR}/bin/python/build/lib
+        - |
+            if [ -z "$CI_COMMIT_TAG" ] ; then
+                version="$(../deploy/pypi_version_tail.sh)"; else version="git.`date +%Y%m%d%H%M%S`.$CI_COMMIT_BRANCH.$CI_COMMIT_SHORT_SHA";
+            fi
+        - cmake -DCMAKE_INSTALL_PREFIX=$CI_PROJECT_DIR/_install -DVERSION_SUFFIX=$version -DBUILD_WITH_QT6=ON ..
+        #- pip install -r src/python/build-requirements.txt
         - make glaxnimate_python_depends_install
+        - ls bin/python/build/lib
         - make glaxnimate_python
+        - make glaxnimate_python_wheel
     artifacts:
         paths:
-            - build/bin/python/build/lib/
+            - _build/bin/python/build/lib/
+            - _build/bin/python/dist/*.whl
 
-#linux:pypi_3.8:
-    #image: ubuntu:20.04
-    #extends: .pypi_build
-    #only:
-        #- master
-        #- release
-        #- tags
-        #- pypi
-
-#linux:pypi_3.9:
-    #image: ubuntu:21.04
-    #extends: .pypi_build
-    #only:
-        #- master
-        #- release
-        #- tags
-        #- pypi
-
-linux:pypi_3.10:
-    image: ubuntu:22.04
-    extends: .pypi_build
-    only:
-        - master
-        - release
-        - tags
-        - pypi
-    #before_script:
-        #- apt-get update -qq
-        #- apt-get install -y python3.10 libpython3.10-dev libpython3.9- python3-pip python3-virtualenv cmake g++ build-essential qtbase5-dev zlib1g-dev qttools5-dev-tools qttools5-dev libpotrace-dev libavformat-dev libswscale-dev libavcodec-dev libavutil-dev libarchive-dev libqt5svg5-dev
-        #- update-alternatives --install /usr/local/bin/python3 python3 /usr/bin/python3.10 20
-        #- update-alternatives --install /usr/local/bin/python python /usr/bin/python3.10 20
-    #script:
-        #- python3 --version
-        #- mkdir build
-        #- cd build
-        #- cmake .. -DPython3_INCLUDE_DIRS=/usr/include/python3.10 -DPython3_LIBRARIES=/usr/lib/x86_64-linux-gnu/libpython3.10.so -DPython3_EXECUTABLE=/usr/bin/python3.10
-        #- make glaxnimate_python_depends_install
-        #- make glaxnimate_python
-
-linux:pypi_deploy:
-    image: ubuntu:latest
+pypi_deploy_gitlab:
     stage: deploy
+    image: invent-registry.kde.org/sysadmin/ci-images/suse-qt67:latest
     needs:
-        - linux:pypi_3.10
-    dependencies:
-        - linux:pypi_3.10
+        - job: python_build_wheel
+          artifacts: true
     script:
-        - python3 --version
-        - mkdir -p build
-        - cd build
-        - cmake .. -DVERSION_SUFFIX="git.`date +%Y%m%d%H%M%S`.$CI_COMMIT_BRANCH.$CI_COMMIT_SHORT_SHA"
-        - make glaxnimate_python_depends_install
-        - ls bin/python/build/lib
-        - make glaxnimate_python_wheel
-        - python3 -m twine upload bin/python/dist/*.whl --repository-url https://gitlab.com/api/v4/projects/19921167/packages/pypi --verbose
-    only:
-        - master
-        - release
-    environment:
-        name: Gitlab PyPI
+        - TWINE_PASSWORD=$CI_JOB_TOKEN TWINE_USERNAME=gitlab-ci-token python3 -m twine upload bin/python/dist/*.whl --repository-url $CI_API_V4_URL/projects/$CI_PROJECT_ID/packages/pypi --verbose
+    rules:
+        # allow to run the job only on master branch
+        - if: $CI_COMMIT_REF_NAME == "master"
+          when: manual
+        - when: never
 
-linux:pypi_deploy_tag:
-    image: ubuntu:latest
+pypi_deploy_pypiorg:
     stage: deploy
+    image: invent-registry.kde.org/sysadmin/ci-images/suse-qt67:latest
     needs:
-        - linux:pypi_3.10
-    dependencies:
-        - linux:pypi_3.10
+        - job: python_build_wheel
+          artifacts: true
     script:
-        - python3 --version
-        - mkdir -p build
-        - cd build
-        - if [ -z "$CI_COMMIT_TAG" ] ; then version="$(../deploy/pypi_version_tail.sh)"; else version=""; fi
-        - cmake .. -DVERSION_SUFFIX="$version"
-        - make glaxnimate_python_depends_install
-        - ls bin/python/build/lib
-        - make glaxnimate_python_wheel
-        - make glaxnimate_python_upload
-    environment:
-        name: PyPI
-    only:
-        - tags
-        - pypi
+        - python3 -u ci-notary-service/publishonpypi.py --config ci-utilities/signing/publishonpypi.ini --repository pypi dist
+    rules:
+        # allow to run the job only on mainline branches of mainline repositories
+        - if: $KDECI_SECURE_SERVICES_KEY
+          when: manual
+        - when: never
