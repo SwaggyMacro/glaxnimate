@@ -37,7 +37,6 @@ include:
         # CI Qt5
         - /gitlab-templates/reuse-lint.yml
         - /gitlab-templates/linux.yml
-        - /gitlab-templates/freebsd.yml
         - /gitlab-templates/windows.yml
         # CI Qt6
         - /gitlab-templates/freebsd-qt6.yml
