@@ -10,7 +10,7 @@
 #include <memory>
 #include <QWidget>
 
-#include "glaxnimate/model/shapes/stroke.hpp"
+#include "glaxnimate/model/shapes/style/stroke.hpp"
 
 
 namespace color_widgets {

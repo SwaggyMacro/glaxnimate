@@ -9,7 +9,7 @@
 #include <QGraphicsObject>
 #include <list>
 
-#include "glaxnimate/model/shapes/styler.hpp"
+#include "glaxnimate/model/shapes/style/styler.hpp"
 #include "glaxnimate/model/assets/gradient.hpp"
 
 #include "handle.hpp"

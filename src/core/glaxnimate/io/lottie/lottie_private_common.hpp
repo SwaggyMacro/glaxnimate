@@ -8,18 +8,21 @@
 
 #include "glaxnimate/log/log.hpp"
 
-#include "glaxnimate/model/shapes/group.hpp"
-#include "glaxnimate/model/shapes/layer.hpp"
-#include "glaxnimate/model/shapes/precomp_layer.hpp"
-#include "glaxnimate/model/shapes/rect.hpp"
-#include "glaxnimate/model/shapes/ellipse.hpp"
-#include "glaxnimate/model/shapes/path.hpp"
-#include "glaxnimate/model/shapes/polystar.hpp"
-#include "glaxnimate/model/shapes/fill.hpp"
-#include "glaxnimate/model/shapes/stroke.hpp"
-#include "glaxnimate/model/shapes/image.hpp"
-#include "glaxnimate/model/shapes/text.hpp"
-#include "glaxnimate/model/shapes/repeater.hpp"
+#include "glaxnimate/model/shapes/composable/group.hpp"
+#include "glaxnimate/model/shapes/composable/layer.hpp"
+#include "glaxnimate/model/shapes/composable/precomp_layer.hpp"
+#include "glaxnimate/model/shapes/composable/image.hpp"
+
+#include "glaxnimate/model/shapes/shapes/rect.hpp"
+#include "glaxnimate/model/shapes/shapes/ellipse.hpp"
+#include "glaxnimate/model/shapes/shapes/path.hpp"
+#include "glaxnimate/model/shapes/shapes/polystar.hpp"
+#include "glaxnimate/model/shapes/shapes/text.hpp"
+
+#include "glaxnimate/model/shapes/style/fill.hpp"
+#include "glaxnimate/model/shapes/style/stroke.hpp"
+
+#include "glaxnimate/model/shapes/modifiers/repeater.hpp"
 
 #include "glaxnimate/io/lottie/lottie_format.hpp"
 

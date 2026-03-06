@@ -1,10 +1,10 @@
 /*
- * SPDX-FileCopyrightText: 2019-2025 Mattia Basaglia <dev@dragon.best>
+ * SPDX-FileCopyrightText: 2019-2026 Mattia Basaglia <dev@dragon.best>
  *
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-#include "glaxnimate/model/shapes/inflate_deflate.hpp"
+#include "glaxnimate/model/shapes/modifiers/inflate_deflate.hpp"
 
 GLAXNIMATE_OBJECT_IMPL(glaxnimate::model::InflateDeflate)
 

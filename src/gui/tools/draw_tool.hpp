@@ -8,7 +8,7 @@
 
 #include "draw_tool_base.hpp"
 #include "glaxnimate/math/bezier/bezier.hpp"
-#include "glaxnimate/model/shapes/path.hpp"
+#include "glaxnimate/model/shapes/shapes/path.hpp"
 
 
 namespace glaxnimate::gui::tools {

@@ -11,7 +11,7 @@
 #include "handle.hpp"
 #include "glaxnimate/model/document.hpp"
 #include "glaxnimate/command/animation_commands.hpp"
-#include "glaxnimate/model/shapes/polystar.hpp"
+#include "glaxnimate/model/shapes/shapes/polystar.hpp"
 #include "glaxnimate/math/math.hpp"
 
 namespace glaxnimate::gui::graphics {

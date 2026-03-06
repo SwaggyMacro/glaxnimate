@@ -6,7 +6,7 @@
 
 #pragma once
 
-#include "glaxnimate/model/shapes/group.hpp"
+#include "glaxnimate/model/shapes/composable/group.hpp"
 #include "glaxnimate/model/property/reference_property.hpp"
 #include "glaxnimate/model/animation_container.hpp"
 #include "glaxnimate/model/mask_settings.hpp"

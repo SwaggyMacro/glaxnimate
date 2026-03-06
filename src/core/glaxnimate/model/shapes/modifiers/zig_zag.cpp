@@ -1,10 +1,10 @@
 /*
- * SPDX-FileCopyrightText: 2019-2025 Mattia Basaglia <dev@dragon.best>
+ * SPDX-FileCopyrightText: 2019-2026 Mattia Basaglia <dev@dragon.best>
  *
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-#include "glaxnimate/model/shapes/zig_zag.hpp"
+#include "glaxnimate/model/shapes/modifiers/zig_zag.hpp"
 #include "glaxnimate/math/geom.hpp"
 #include "glaxnimate/math/vector.hpp"
 #include "glaxnimate/math/bezier/bezier_length.hpp"

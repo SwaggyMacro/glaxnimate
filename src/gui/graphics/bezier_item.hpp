@@ -12,7 +12,7 @@
 #include <QStyleOptionGraphicsItem>
 
 #include "handle.hpp"
-#include "glaxnimate/model/shapes/path.hpp"
+#include "glaxnimate/model/shapes/shapes/path.hpp"
 #include "glaxnimate/utils/pseudo_mutex.hpp"
 #include "typed_item.hpp"
 

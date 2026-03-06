@@ -1,17 +1,17 @@
 /*
- * SPDX-FileCopyrightText: 2019-2025 Mattia Basaglia <dev@dragon.best>
+ * SPDX-FileCopyrightText: 2019-2026 Mattia Basaglia <dev@dragon.best>
  *
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-#include "glaxnimate/model/shapes/text.hpp"
+#include "glaxnimate/model/shapes/shapes/text.hpp"
 
 #include <QTextLayout>
 #include <QFontInfo>
 #include <QMetaEnum>
 
-#include "glaxnimate/model/shapes/group.hpp"
-#include "glaxnimate/model/shapes/path.hpp"
+#include "glaxnimate/model/shapes/composable/group.hpp"
+#include "glaxnimate/model/shapes/shapes/path.hpp"
 #include "glaxnimate/command/undo_macro_guard.hpp"
 #include "glaxnimate/model/assets/assets.hpp"
 #include "glaxnimate/model/custom_font.hpp"

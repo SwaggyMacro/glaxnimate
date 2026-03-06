@@ -6,14 +6,14 @@
 
 #pragma once
 
-#include "glaxnimate/model/shapes/path_modifier.hpp"
+#include "glaxnimate/model/shapes/modifiers/path_modifier.hpp"
 
 namespace glaxnimate::model {
 
-class RoundCorners : public StaticOverrides<RoundCorners, PathModifier>
+class InflateDeflate : public StaticOverrides<InflateDeflate, PathModifier>
 {
-    GLAXNIMATE_OBJECT(RoundCorners)
-    GLAXNIMATE_ANIMATABLE(float, radius, 0, {}, 0,)
+    GLAXNIMATE_OBJECT(InflateDeflate)
+    GLAXNIMATE_ANIMATABLE(float, amount, 0, {}, -1, 1, false, PropertyTraits::Percent)
 
 public:
     using Ctor::Ctor;
@@ -29,4 +29,3 @@ protected:
 };
 
 } // namespace glaxnimate::model
-

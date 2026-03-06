@@ -8,9 +8,9 @@
 
 #include "base.hpp"
 
-#include "glaxnimate/model/shapes/fill.hpp"
-#include "glaxnimate/model/shapes/group.hpp"
-#include "glaxnimate/model/shapes/stroke.hpp"
+#include "glaxnimate/model/shapes/style/fill.hpp"
+#include "glaxnimate/model/shapes/composable/group.hpp"
+#include "glaxnimate/model/shapes/style/stroke.hpp"
 #include "glaxnimate/command/shape_commands.hpp"
 
 #include "widgets/tools/shape_tool_widget.hpp"

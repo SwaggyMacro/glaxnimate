@@ -1,15 +1,15 @@
 /*
- * SPDX-FileCopyrightText: 2019-2025 Mattia Basaglia <dev@dragon.best>
+ * SPDX-FileCopyrightText: 2019-2026 Mattia Basaglia <dev@dragon.best>
  *
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-#include "glaxnimate/model/shapes/group.hpp"
+#include "glaxnimate/model/shapes/composable/group.hpp"
 
 #include <QPainter>
 
 #include "glaxnimate/model/document.hpp"
-#include "glaxnimate/model/shapes/styler.hpp"
+#include "glaxnimate/model/shapes/style/styler.hpp"
 
 GLAXNIMATE_OBJECT_IMPL(glaxnimate::model::Group)
 

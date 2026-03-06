@@ -6,24 +6,14 @@
 
 #pragma once
 
-#include "glaxnimate/model/shapes/path_modifier.hpp"
+#include "glaxnimate/model/shapes/modifiers/path_modifier.hpp"
 
 namespace glaxnimate::model {
 
-class ZigZag : public StaticOverrides<ZigZag, PathModifier>
+class RoundCorners : public StaticOverrides<RoundCorners, PathModifier>
 {
-    GLAXNIMATE_OBJECT(ZigZag)
-    GLAXNIMATE_ANIMATABLE(float, amplitude, 10)
-    GLAXNIMATE_ANIMATABLE(float, frequency, 10, {}, 0)
-public:
-    enum Style
-    {
-        Saw = 1,
-        Wave = 2
-    };
-
-    Q_ENUM(Style)
-    GLAXNIMATE_PROPERTY(Style, style, Saw, nullptr, nullptr, PropertyTraits::Visual)
+    GLAXNIMATE_OBJECT(RoundCorners)
+    GLAXNIMATE_ANIMATABLE(float, radius, 0, {}, 0,)
 
 public:
     using Ctor::Ctor;

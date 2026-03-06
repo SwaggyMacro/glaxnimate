@@ -6,7 +6,7 @@
 
 #pragma once
 #include "color_selector.hpp"
-#include "glaxnimate/model/shapes/fill.hpp"
+#include "glaxnimate/model/shapes/style/fill.hpp"
 #include "glaxnimate/utils/pseudo_mutex.hpp"
 
 namespace glaxnimate::gui {

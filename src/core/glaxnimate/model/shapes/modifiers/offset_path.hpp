@@ -6,8 +6,8 @@
 
 #pragma once
 
-#include "glaxnimate/model/shapes/path_modifier.hpp"
-#include "glaxnimate/model/shapes/stroke.hpp"
+#include "glaxnimate/model/shapes/modifiers/path_modifier.hpp"
+#include "glaxnimate/model/shapes/style/stroke.hpp"
 
 namespace glaxnimate::model {
 

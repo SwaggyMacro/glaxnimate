@@ -6,7 +6,7 @@
 
 #pragma once
 
-#include "glaxnimate/model/shapes/rect.hpp"
+#include "glaxnimate/model/shapes/shapes/rect.hpp"
 #include "glaxnimate/model/document.hpp"
 #include "glaxnimate/command/animation_commands.hpp"
 #include "handle.hpp"

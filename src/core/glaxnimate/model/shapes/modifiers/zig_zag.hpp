@@ -6,14 +6,24 @@
 
 #pragma once
 
-#include "glaxnimate/model/shapes/path_modifier.hpp"
+#include "glaxnimate/model/shapes/modifiers/path_modifier.hpp"
 
 namespace glaxnimate::model {
 
-class InflateDeflate : public StaticOverrides<InflateDeflate, PathModifier>
+class ZigZag : public StaticOverrides<ZigZag, PathModifier>
 {
-    GLAXNIMATE_OBJECT(InflateDeflate)
-    GLAXNIMATE_ANIMATABLE(float, amount, 0, {}, -1, 1, false, PropertyTraits::Percent)
+    GLAXNIMATE_OBJECT(ZigZag)
+    GLAXNIMATE_ANIMATABLE(float, amplitude, 10)
+    GLAXNIMATE_ANIMATABLE(float, frequency, 10, {}, 0)
+public:
+    enum Style
+    {
+        Saw = 1,
+        Wave = 2
+    };
+
+    Q_ENUM(Style)
+    GLAXNIMATE_PROPERTY(Style, style, Saw, nullptr, nullptr, PropertyTraits::Visual)
 
 public:
     using Ctor::Ctor;
@@ -29,3 +39,4 @@ protected:
 };
 
 } // namespace glaxnimate::model
+

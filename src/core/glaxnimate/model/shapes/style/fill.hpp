@@ -9,7 +9,7 @@
 #include <QBrush>
 #include <QPainter>
 
-#include "glaxnimate/model/shapes/styler.hpp"
+#include "glaxnimate/model/shapes/style/styler.hpp"
 #include "glaxnimate/model/animation/animatable.hpp"
 
 namespace glaxnimate::model {
