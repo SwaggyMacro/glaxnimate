@@ -771,7 +771,7 @@ private:
                 load_animated(&px, pos["x"], {});
                 load_animated(&py, pos["y"], {});
 
-                model::JoinAnimatables join({&px, &py});
+                model::JoinAnimatables join({&px, &py}, 0);
                 join.apply_to(&tf->position, [](float x, float y) -> QPointF {
                     return QPointF(x, y);
                 }, &px, &py);
@@ -809,7 +809,7 @@ private:
                 if ( json_obj.contains("h") )
                     load_animated(&length, json_obj["h"], {});
 
-                glaxnimate::model::JoinAnimatables join({&gradient->start_point, &gradient->end_point, &length, &gradient->angle});
+                glaxnimate::model::JoinAnimatables join({&gradient->start_point, &gradient->end_point, &length, &gradient->angle}, 0);
                 join.apply_to(&gradient->highlight, [](const QPointF& p, const QPointF& e, float length, float angle) -> QPointF {
                     angle = math::deg2rad(angle);
                     length = math::length(e - p) * length / 100;

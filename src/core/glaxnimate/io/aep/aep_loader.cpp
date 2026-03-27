@@ -1049,7 +1049,7 @@ std::unique_ptr<model::ShapeElement> load_gradient(const ObjectConverter<T, mode
             load_property_check(io, length, *highlight_len->value, highlight_len->match_name);
         if ( highlight_angle )
             load_property_check(io, angle, *highlight_angle->value, highlight_angle->match_name);
-        model::JoinAnimatables join({&grad->start_point, &grad->end_point, &length, &angle});
+        model::JoinAnimatables join({&grad->start_point, &grad->end_point, &length, &angle}, 0);
         join.apply_to(&grad->highlight, [](const QPointF& p, const QPointF& e, float length, float angle) -> QPointF {
             angle = math::deg2rad(angle + 90);
             length = math::length(e - p) * length / 100;
