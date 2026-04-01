@@ -164,6 +164,12 @@ public:
         if ( parent )
             json["parent"_l] = layer_index(parent);
 
+        if ( auto layer = qobject_cast<model::Layer*>(shape) )
+        {
+            if ( layer->parent.get() )
+                json["parent"_l] = layer_index(layer->parent.get());
+        }
+
         if ( matte.has_matte() )
         {
             json["tt"_l] = matte.type;
