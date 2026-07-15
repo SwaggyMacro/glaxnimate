@@ -11,7 +11,7 @@
 #include <QFileDialog>
 #include <QImageWriter>
 #include <QDropEvent>
-#include <QtConcurrent>
+#include <QtConcurrentRun>
 #include <QEventLoop>
 #include <QLocalSocket>
 #include <QDataStream>
