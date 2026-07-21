@@ -29,6 +29,7 @@ public:
     explicit Bezier(const QPointF& initial_point)
         : points_(1, initial_point)
     {}
+    explicit Bezier(bool closed, std::vector<Point> points);
 
     const std::vector<Point>& points() const { return points_; }
     std::vector<Point>& points() { return points_; }
@@ -204,6 +205,12 @@ public:
      */
     Point point_with_type(int index, math::bezier::PointType point_type) const;
 
+
+    /**
+     * @brief Appends all points from @p path to this bezier
+     */
+    void append(const Bezier& path);
+
 private:
     /**
      * \brief Solver for the point \p p to the point \p p + 1
@@ -223,7 +230,7 @@ class MultiBezier
 public:
     MultiBezier() {}
     MultiBezier(const QPainterPath& path) { append(path); }
-    MultiBezier(const Bezier& path) { append(path); }
+    MultiBezier(const Bezier& path) { beziers_.push_back(path); }
     const std::vector<Bezier>& beziers() const { return beziers_; }
     std::vector<Bezier>& beziers() { return beziers_; }
 
@@ -336,6 +343,8 @@ public:
 
     void reverse();
     glaxnimate::math::bezier::MultiBezier reversed() const;
+
+    glaxnimate::math::bezier::MultiBezier stroked(const QPen& pen) const;
 
 private:
     void handle_end()

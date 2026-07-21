@@ -6,6 +6,8 @@
 
 #include "glaxnimate/math/bezier/bezier.hpp"
 
+#include <QPen>
+
 using namespace glaxnimate;
 
 QRectF math::bezier::Bezier::bounding_box() const
@@ -128,6 +130,12 @@ math::bezier::Bezier math::bezier::Bezier::lerp(const math::bezier::Bezier& othe
     return lerped;
 }
 
+math::bezier::Bezier::Bezier(bool closed, std::vector<Point> points)
+    : points_(std::move(points)), closed_(closed)
+{
+
+}
+
 void math::bezier::Bezier::reverse()
 {
     std::reverse(points_.begin(), points_.end());
@@ -208,6 +216,13 @@ void glaxnimate::math::bezier::Bezier::add_close_point()
         points_.push_back(points_[0]);
         points_.back().tan_out = points_[0].tan_in = points_[0].pos;
     }
+}
+
+void math::bezier::Bezier::append(const Bezier &path)
+{
+    points_.reserve(points_.size() + path.points_.size());
+    for ( const auto& p : path.points_ )
+        points_.push_back(p);
 }
 
 glaxnimate::math::bezier::Point glaxnimate::math::bezier::Bezier::point_with_type(int index, PointType point_type) const
@@ -354,6 +369,20 @@ glaxnimate::math::bezier::MultiBezier glaxnimate::math::bezier::MultiBezier::rev
     auto copy = *this;
     copy.reverse();
     return copy;
+}
+
+math::bezier::MultiBezier math::bezier::MultiBezier::stroked(const QPen &pen) const
+{
+    if ( empty() )
+        return {};
+    QPainterPathStroker s;
+    s.setWidth(pen.width());
+    s.setCapStyle(pen.capStyle());
+    s.setJoinStyle(pen.joinStyle());
+    s.setMiterLimit(pen.miterLimit());
+    glaxnimate::math::bezier::MultiBezier bez;
+    bez.append(s.createStroke(painter_path()));
+    return bez;
 }
 
 
