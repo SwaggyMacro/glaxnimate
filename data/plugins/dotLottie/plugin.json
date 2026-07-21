@@ -28,32 +28,18 @@
                         "description": "ID of the animation"
                     },
                     {
+                        "name": "version",
+                        "label": "Lottie Spec version",
+                        "default": "2",
+                        "type": "choice",
+                        "choices": ["1", "2"]
+                    },
+                    {
                         "name": "append",
                         "label": "Append",
                         "type": "bool",
                         "default": false,
                         "description": "Append animation to existing archive"
-                    },
-                    {
-                        "name": "speed",
-                        "label": "Speed",
-                        "type": "float",
-                        "default": 1,
-                        "min": 0.01,
-                        "max": 100,
-                        "description": "Playback speed"
-                    },
-                    {
-                        "name": "theme_color",
-                        "label": "Theme Color",
-                        "type": "color",
-                        "default": "#ffffff"
-                    },
-                    {
-                        "name": "loop",
-                        "label": "Loop",
-                        "type": "bool",
-                        "default": true
                     },
                     {
                         "name": "pack_assets",

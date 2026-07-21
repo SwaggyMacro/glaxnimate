@@ -7,7 +7,9 @@ import json
 import string
 import base64
 import zipfile
+import urllib.request
 from PIL import Image
+from glaxnimate.io import ImportExport
 
 import glaxnimate
 
@@ -27,13 +29,24 @@ def asset_data(asset):
         return os.path.splitext(path)[1][1:], imgfile.read()
 
 
-def save_dotlottie(window, document, file, fname, import_export, settings):
+def save_dotlottie(window, document, comp, file, fname, import_export, settings):
     files = {}
 
+    # Saving document loaded from a dotlottie file (Ctrl+S).
+    settings = settings or {
+        "version": "2",
+        "append": False,
+        "id": document.metadata["animation_id"],
+        "pack_assets": False
+    }
+
+    version = settings["version"]
     if settings["append"]:
         with zipfile.ZipFile(fname, "r") as zf:
             with zf.open("manifest.json") as manifest:
                 meta = json.load(manifest)
+
+            if version == "1":
                 meta["custom"].update(document.metadata)
 
             for name in zf.namelist():
@@ -41,19 +54,22 @@ def save_dotlottie(window, document, file, fname, import_export, settings):
                     files[name] = zf.read(name)
     else:
         meta = {
+            "version": version,
             "generator": "Glaxnimate " + glaxnimate.__version__,
-            "version": 1.0,
-            "revision": 1,
-            "author": str(document.metadata.get("author", "")),
             "animations": [],
             "custom": document.metadata,
-            "author": document.info.author,
+            "author": document.info.author
         }
 
-    try:
-        meta["revision"] = int(document.metadata["revision"])
-    except (KeyError, ValueError):
-        pass
+    # Don't save redundant metadata.
+    meta["custom"].pop("animation_id", None)
+
+    if version == "2":
+        anim_dir = "a"
+        img_dir = "i"
+    elif version == "1":
+        anim_dir = "animations"
+        img_dir = "images"
 
     id = settings["id"]
     if not id:
@@ -64,13 +80,12 @@ def save_dotlottie(window, document, file, fname, import_export, settings):
             id = "animation_%s" % len(meta["animations"])
 
     meta["animations"].append({
-        "id": id,
-        "speed": settings["speed"],
-        "themeColor": settings["theme_color"],
-        "loop": settings["loop"],
+        "id": id
     })
 
-    lottie_str = glaxnimate.io.registry["lottie"].save(document)
+
+    direction = ImportExport.Direction.Export
+    lottie_str = glaxnimate.io.registry.from_slug("lottie", direction).save(comp)
     lottie_dict = json.loads(lottie_str)
 
     if settings["pack_assets"]:
@@ -83,19 +98,20 @@ def save_dotlottie(window, document, file, fname, import_export, settings):
             if not ext:
                 continue
 
-            pathname = "images/"
             while True:
                 basename = "image_%s.%s" % (image_no, ext)
+                img_path = "%s/%s" % (img_dir, basename)
                 image_no += 1
-                if pathname+basename not in files:
+                if img_path not in files:
                     break
-            files[pathname+basename] = data
-            asset["u"] = pathname
+
+            files[img_path] = data
+            asset["u"] = img_dir
             asset["p"] = basename
             asset["e"] = 0
 
     files["manifest.json"] = json.dumps(meta)
-    files["animations/%s.json" % id] = json.dumps(lottie_dict)
+    files["%s/%s.json" % (anim_dir, id)] = json.dumps(lottie_dict)
 
     with open(fname, "wb") as fd:
         with zipfile.ZipFile(fd, "w") as zf:
@@ -103,32 +119,52 @@ def save_dotlottie(window, document, file, fname, import_export, settings):
                 zf.writestr(name, data)
 
 
-def load_asset(asset, file):
-    image = Image.open(file)
+def add_image_asset(asset, img):
+    format = (img.format or "png").lower()
+    output = io.BytesIO()
+    img.save(output, format=format)
+
     asset["u"] = ""
     asset["p"] = ""
-    format = (image.format or "png").lower()
-    asset["w"], asset["h"] = image.size
-    output = io.BytesIO()
-    image.save(output, format=format)
+    asset["w"], asset["h"] = img.size
     asset["p"] = "data:image/%s;base64,%s" % (
         format,
         base64.b64encode(output.getvalue()).decode("ascii")
     )
     asset["e"] = 1
 
+
+def download_image(url):
+    req = urllib.request.Request(
+        url,
+        headers={'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64; rv:148.0) Gecko/20100101 Firefox/148.0'}
+    )
+    try:
+        with urllib.request.urlopen(req) as res:
+            return Image.open(io.BytesIO(res.read()))
+    except:
+        print(f"Failed to download asset: {url}")
+        return None
+
+
 def open_dotlottie(window, document, file, fname, import_export, settings):
     file.open("rb")
-    with zipfile.ZipFile(file, "r") as zf:
-        with zf.open("manifest.json") as manifest:
+    with zipfile.ZipFile(file, "r") as lottie_zip:
+        with lottie_zip.open("manifest.json") as manifest:
             meta = json.load(manifest)
+            version = meta["version"]
 
         animations = {}
         ids = {}
         for anim in meta["animations"]:
             anim_id = anim["id"]
-            info = zf.getinfo("animations/%s.json" % anim_id)
-            with zf.open(info) as animfile:
+            if version == "1":
+                animation_json = lottie_zip.getinfo("animations/%s.json" % anim_id)
+            else:
+                # 2 or later
+                animation_json = lottie_zip.getinfo("a/%s.json" % anim_id)
+
+            with lottie_zip.open(animation_json) as animfile:
                 lottie = json.load(animfile)
 
             animations[anim_id] = lottie
@@ -143,24 +179,27 @@ def open_dotlottie(window, document, file, fname, import_export, settings):
         lottie = animations[chosen_id]
 
         for asset in lottie.get("assets", []):
-            # .lottie is very weird about how it handles assets so we can't
-            # rely on `e` or `p`...
-            if asset.get("p", "").startswith("data:"):
-                continue
+            if "layers" not in asset:
+                embedded = asset["e"] == 1
+                if not embedded:
+                    asset_fname = os.path.join(asset["u"], asset["p"])
+                    if asset_fname.startswith("/"):
+                        asset_fname = asset_fname[1:]
 
-            asset_fname = os.path.join(asset["u"], asset["p"])
-            if asset_fname not in zf.namelist() and "images/" + asset_fname in zf.namelist():
-                asset_fname = "images/" + asset_fname
+                    if asset_fname in lottie_zip.namelist():
+                        with lottie_zip.open(asset_fname) as asset_file:
+                            img = Image.open(asset_file)
+                            add_image_asset(asset, img)
 
-            if asset_fname in zf.namelist():
-                with zf.open(asset_fname) as asset_file:
-                    load_asset(asset, asset_file)
+        direction = ImportExport.Direction.Import
+        glaxnimate.io.registry.from_slug("lottie", direction).load(document, json.dumps(lottie).encode("utf-8"))
 
-        glaxnimate.io.registry["lottie"].load(document, json.dumps(lottie).encode("utf-8"))
+        if version == "1":
+            custom_meta = meta.get("custom", {})
+            if "author" in meta:
+                custom_meta["author"] = meta["author"]
+            if "revision" in meta:
+                custom_meta["revision"] = meta["revision"]
+            custom_meta["animation_id"] = chosen_id
+            document.metadata = custom_meta
 
-        custom_meta = meta.get("custom", {})
-        if "author" in meta:
-            custom_meta["author"] = meta["author"]
-        if "revision" in meta:
-            custom_meta["revision"] = meta["revision"]
-        document.metadata = custom_meta
